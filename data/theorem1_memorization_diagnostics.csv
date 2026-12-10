@@ -1,0 +1,5 @@
+task,auroc_evo2_ko_mean,auroc_evo2_ko_max,auroc_evo2_info,auroc_phylop100,auroc_jaspar500
+UCE_325_vs_CleanNeutral_60,0.6619,0.5931,0.3392,1.0,0.6078
+UCE_325_vs_RepeatControls_60,0.1214,0.1678,0.0581,1.0,0.3083
+UCE_325_vs_AllControls_120,0.3916,0.3804,0.1986,1.0,0.4581
+VISTA_Pos143_vs_VISTA_Neg127,0.548,0.5785,0.4684,0.5813,0.4392

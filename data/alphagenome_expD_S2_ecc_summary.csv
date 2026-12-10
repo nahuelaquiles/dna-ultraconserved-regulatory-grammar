@@ -1,0 +1,4 @@
+target_word,group,n_snvs,ko10_chromatin_max,snv_chrom_median,snv_to_ko10_median,snv_to_ko10_iqr,snv_to_ko10_max,frac_snvs_lt_50pct,frac_snvs_ge_80pct,pos_cv,max_to_min_pos_ratio,coding_regime
+PAX6_w350,Dark_Syntax_SubJ500,30,1.25094,0.47802,0.3821,0.3074,1.2131,0.6667,0.0667,0.3901,2.86,Soft_ECC_Redundant
+uc108_w290,Dark_Syntax_ZeroJ400,30,0.15069,0.0894,0.5933,0.4027,1.0657,0.3333,0.2667,0.225,1.98,Intermediate_or_Avalanche
+CRY1_top_repeat,Repeat_Control,30,1.07253,0.50352,0.4695,0.8926,1.5692,0.5,0.4,0.6831,14.96,Intermediate_or_Avalanche

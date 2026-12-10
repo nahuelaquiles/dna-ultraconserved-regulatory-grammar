@@ -1,0 +1,442 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\title{\textbf{Supplementary Information}\\[0.4em]
+\large Quantitative Principles, Cryptanalytic Structure, and Multimodal Architecture of Human Ultraconserved Regulatory Grammar Across DNA Foundation Models}
+
+\author{Nahuel Aquiles Garcia\thanks{Independent Researcher. Public repository:\\ \url{https://github.com/nahuelaquiles/dna-ultraconserved-regulatory-grammar}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+\section*{Supplementary Note 1: Complete Step-by-Step Mathematical Derivations}
+\addcontentsline{toc}{section}{Supplementary Note 1: Complete Step-by-Step Mathematical Derivations}
+% ==============================================================================
+
+To make every quantitative claim in the main text transparent and independently verifiable by readers from both computational and molecular backgrounds, this note derives every equation, statistical estimator, and falsifiable hypothesis (\textbf{H1--H4}) from first principles, accompanied by plain-language interpretations and concrete numerical examples taken directly from the archived datasets.
+
+\subsection*{1.1 Bidirectional Autoregressive Log-Likelihood, Surprisal, and uShuffle Null Calibration}
+\addcontentsline{toc}{subsection}{1.1 Bidirectional Autoregressive Log-Likelihood and uShuffle Calibration}
+
+Let $\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$ be the DNA alphabet ($|\Sigma| = 4$). Consider a human regulatory sequence $x = (x_1, x_2, \dots, x_L) \in \Sigma^L$ embedded inside a symmetric genomic context window $C(x)$ ($\pm 1{,}000$~bp of native GRCh38 flanking sequence for per-base surprisal; $\pm 500$~bp for tiled knockout mutagenesis).
+
+An unaligned causal autoregressive DNA language model $p_\theta$ (audited here on Evo 2-7B \citep{brixi2026}) factorizes the joint sequence probability left-to-right via the chain rule:
+\begin{equation}
+    p_\theta(x) = \prod_{t=1}^{L} p_\theta(x_t \mid x_{<t}), \qquad \mathcal{L}_\theta^{\mathrm{fwd}}(x) = \sum_{t=1}^{L} \ln p_\theta(x_t \mid x_{<t}),
+    \label{eq:s_fwd_ll}
+\end{equation}
+measured in natural log units (\emph{nats}). Converting to base-2 Shannon \emph{bits} defines forward per-base surprisal and per-base information content at nucleotide $t$:
+\begin{equation}
+    h_t^{\mathrm{fwd}} = -\log_2 p_\theta(x_t \mid x_{<t}) \in [0, \infty), \qquad I_t^{\mathrm{fwd}} = 2 - h_t^{\mathrm{fwd}},
+    \label{eq:s_surp}
+\end{equation}
+where $2 = \log_2(4)$~bits is the maximum entropy of a uniform 4-letter DNA alphabet. Intuitively, $h_t^{\mathrm{fwd}} \approx 2$~bits means the model guesses uniformly among A, C, G, and T ($I_t \approx 0$), whereas $h_t^{\mathrm{fwd}} \approx 0$~bits ($I_t \approx 2$~bits) means the model predicts $x_t$ almost deterministically from its prefix.
+
+Because double-stranded DNA enhancers have no intrinsic 5$'$-to-3$'$ reading direction, scoring only one strand introduces prefix-length bias. I therefore score both $x$ and its reverse complement $\bar{x}$, aligning reverse-strand positions back to forward coordinates ($t \leftrightarrow L - t + 1$):
+\begin{equation}
+    h_t^{\mathrm{bidir}} = \frac{1}{2}\Bigl(h_t^{\mathrm{fwd}}(x) + h_{L-t+1}^{\mathrm{fwd}}(\bar{x})\Bigr), \qquad \mathcal{L}_\theta^{\mathrm{bidir}}(x) = \frac{1}{2}\Bigl(\mathcal{L}_\theta^{\mathrm{fwd}}(x) + \mathcal{L}_\theta^{\mathrm{fwd}}(\bar{x})\Bigr).
+    \label{eq:s_bidir}
+\end{equation}
+Define the minimum 20~bp sliding-window surprisal on each strand:
+\begin{equation}
+    h_{\min,20}^{\mathrm{fwd}}(x) = \min_{1 \le j \le L-19} \frac{1}{20}\sum_{t=j}^{j+19} h_t^{\mathrm{fwd}}, \qquad
+    h_{\min,20}^{\mathrm{rev}}(x) = \min_{1 \le j \le L-19} \frac{1}{20}\sum_{t=j}^{j+19} h_{L-t+1}^{\mathrm{fwd}}(\bar{x}).
+    \label{eq:s_mem}
+\end{equation}
+\textbf{Operational Verbatim Memorization Criterion.} Let $f_{<0.5}^{\mathrm{min}}(x) = \frac{1}{L}\sum_{t=1}^{L} \mathbb{I}[\min(h_t^{\mathrm{fwd}}, h_{L-t+1}^{\mathrm{rev}}) < 0.5\text{ bits}]$. A locus $x$ is classified as \emph{Evo 2-memorized} (\texttt{is\_memorized = True}) when:
+\begin{equation}
+    f_{<0.5}^{\mathrm{min}}(x) \ge 0.05 \qquad \text{or} \qquad \min\!\left(h_{\min,20}^{\mathrm{fwd}}(x),\; h_{\min,20}^{\mathrm{rev}}(x)\right) < 0.50\text{ bits},
+    \label{eq:s_mem_rule}
+\end{equation}
+and as \emph{strand-asymmetric memorized} when $|f_{<0.5}^{\mathrm{fwd}} - f_{<0.5}^{\mathrm{rev}}| \ge 0.05$ or $|h_{\min,20}^{\mathrm{fwd}} - h_{\min,20}^{\mathrm{rev}}| \ge 0.80$~bits.
+
+\textbf{Tiled 10~bp Knockout Penalty and Dinucleotide-Preserving uShuffle Calibration.} For each 10~bp window $w_j = x_{j:j+9}$ (tiled at step 10~bp across the 325 Bejerano UCEs and controls; step 5~bp on pilot anchors), I construct $x_{\mathrm{KO}(w_j)}$ by replacing $w_j$ with the maximum-Hamming-distance dinucleotide-preserving uShuffle ($k=2$) permutation out of 25 draws \citep{jiang2008}, yielding:
+\begin{equation}
+    \Delta\mathcal{L}_\theta(w_j) = \mathcal{L}_\theta^{\mathrm{bidir}}(x) - \mathcal{L}_\theta^{\mathrm{bidir}}(x_{\mathrm{KO}(w_j)}).
+    \label{eq:s_ko}
+\end{equation}
+Comparing every UCE 10~bp penalty against the empirical distribution $\mathcal{D}_{\mathrm{null}}$ of RepeatMasker-free neutral windows (mean $\mu_0$, SD $\sigma_0$) gives standardized $z$-scores, empirical tail probabilities, and Benjamini--Hochberg FDR:
+\begin{equation}
+    z_{\mathrm{clean}}(w_j) = \frac{\Delta\mathcal{L}_\theta(w_j) - \mu_0}{\sigma_0}, \qquad
+    p_{\mathrm{emp}}(w_j) = \frac{1 + \sum_{u \in \mathcal{D}_{\mathrm{null}}} \mathbb{I}\bigl[\Delta\mathcal{L}_\theta(u) \ge \Delta\mathcal{L}_\theta(w_j)\bigr]}{1 + |\mathcal{D}_{\mathrm{null}}|},
+    \label{eq:s_z}
+\end{equation}
+with calibrated FDR grammar words requiring both $q_{\mathrm{FDR}} < 0.05$ and $z_{\mathrm{clean}} \ge 2.5$, greedily deduplicated to non-overlapping ($\ge 10$~bp) intervals (yielding 1{,}073 Bejerano words across 78/325 UCEs; 1{,}065 non-repeat words).
+
+\subsection*{1.2 Information-Theoretic Basis of Hypothesis 1 (Intra-Genome vs.\ Multi-Species Copy Multiplicity)}
+\addcontentsline{toc}{subsection}{1.2 Information-Theoretic Basis of Hypothesis 1}
+
+Let $P_{\mathrm{train}}(x)$ denote the empirical sequence distribution of a multi-species genomic pretraining corpus $\mathcal{C}$, where $p_\theta$ minimizes cross-entropy $\mathcal{J}(\theta) = H(P_{\mathrm{train}}) + D_{\mathrm{KL}}(P_{\mathrm{train}} \parallel p_\theta)$. Distinguishing \emph{intra-genome} copy number ($M_{\mathrm{intra}}$) from \emph{cross-species} recurrence ($M_{\mathrm{multi}}$) resolves two distinct phenomena observed in Evo 2-7B:
+\begin{itemize}
+    \item \textbf{Single-copy vertebrate UCEs vs.\ neutral DNA:} Because UCEs are nearly identical across $K \sim 10^2\text{--}10^3$ vertebrate genomes in $\mathcal{C}$ ($M_{\mathrm{intra}} = 1$, $M_{\mathrm{multi}} \approx K$) whereas neutrally evolving intergenic regions diverge rapidly across species ($M_{\mathrm{multi}} \approx 1$), UCEs show a higher verbatim memorization rate than neutral controls (26.5\% vs.\ 3.3\%).
+    \item \textbf{High-copy retrotransposons vs.\ UCEs:} Primate-expanded retrotransposons (SINE/Alu, LINE-1, LTR/ERVL-MaLR) occur $M_{\mathrm{intra}} \sim 10^5\text{--}10^6$ times \emph{per genome}, giving total corpus multiplicity $M_{\mathrm{rep}} \gg M_{\mathrm{UCE}}$ despite evolving near neutrality ($s \approx 0$). At convergence, conditional probability $p_\theta(w \mid c) \approx (M(c{\cdot}w) + \alpha)/(M(c) + \alpha |\Sigma|^{10})$ approaches $1 - \varepsilon_{\mathrm{rep}}$ for repeat templates, driving knockout penalties $\Delta\mathcal{L}_\theta(w_{\mathrm{rep}}) \gg 10$~nats (empirically 12.33--20.68~nats vs.\ 0.57~nats in UCEs) and inverting UCE-vs.-repeat discrimination to $\mathrm{AUROC} = 0.1214 \ll 0.5$.
+\end{itemize}
+Because supervised operators $\Phi \in \{\Phi_{\mathrm{AG}}, \Phi_{\mathrm{BZ}}\}$ instead minimize prediction error on experimental human epigenomic tracks $Y(x)$, $\Delta\Phi$ reflects cis-regulatory activity rather than copy multiplicity, explaining $\rho(\Delta\mathcal{L}_\theta, \Delta\Phi_{\mathrm{AG}}) = -0.0383$ ($p = 0.859$).
+
+\subsection*{1.3 Discrete Fourier (FFT) Spectral Periodogram and Local-Detrended Permutation Test}
+\addcontentsline{toc}{subsection}{1.3 Discrete Fourier (FFT) Spectral Periodogram}
+
+For each locus $x \in \Sigma^L$, four numerical tracks are standardized to zero mean and unit variance ($z_t = (u_t - \bar{u})/\mathrm{SD}(u)$): weak-base WW indicator $\mathbb{I}[x_t \in \{\mathrm{A},\mathrm{T}\}]$, purine/pyrimidine RY indicator $\mathbb{I}[x_t \in \{\mathrm{A},\mathrm{G}\}]$, Evo 2 bidirectional information $I_t^{\mathrm{bidir}}$, and \texttt{phyloP100way}. The normalized periodogram at period $T \in [2.5, 25.0]$~bp (step 0.25~bp) is:
+\begin{equation}
+    P_x(T) = \frac{1}{L}\left|\sum_{t=0}^{L-1} z_t \, e^{-i \frac{2\pi}{T} t}\right|^2 = \frac{1}{L}\left[\left(\sum_{t=0}^{L-1} z_t \cos\frac{2\pi t}{T}\right)^2 + \left(\sum_{t=0}^{L-1} z_t \sin\frac{2\pi t}{T}\right)^2\right],
+    \label{eq:s_fft}
+\end{equation}
+with $\mathbb{E}[P_x(T)] = 1.0$ under uncorrelated white noise. Because low-frequency base-composition runs produce a smooth upward trend across $T \in [2.5, 25.0]$~bp, I tested statistical significance of the 10.5~bp signal (exact FFT bin $10.449$~bp) using a local-detrended peak-to-flank ratio $R_{10.5} = \bar{P}(10.45) / \overline{P}([7\text{--}9, 12\text{--}15]\text{ bp})$ across 300 dinucleotide-preserving permutation replicates of all 325 UCEs. This yielded $R_{10.5} = 1.166$ vs.\ null $1.078 \pm 0.067$ ($Z = 1.32$, $p_{\mathrm{perm}} = 0.0864$, non-significant directional trend).
+
+\subsection*{1.4 Cryptanalytic Block Entropy and Equal-Length Bias-Corrected Mutual Information}
+\addcontentsline{toc}{subsection}{1.4 Cryptanalytic Block Entropy and Bias-Corrected Mutual Information}
+
+For a sequence cohort $\mathcal{G}$, the $k$-mer Index of Coincidence ($\mathrm{IC}_k$), normalized $k$-mer Shannon block entropy per base ($H_k$), and lag-$d$ mutual information ($I_d$) are defined as:
+\begin{equation}
+    \mathrm{IC}_k = \frac{\sum_{w \in \Sigma^k} n_w(n_w - 1)}{N_k(N_k - 1)}, \qquad
+    H_k = -\frac{1}{k}\sum_{\hat{p}(w) > 0} \hat{p}(w)\log_2 \hat{p}(w), \qquad
+    I_d = \sum_{a,b \in \Sigma} \hat{p}_d(a,b)\log_2\frac{\hat{p}_d(a,b)}{\hat{p}(a)\hat{p}(b)}.
+    \label{eq:s_crypt}
+\end{equation}
+Because plug-in estimators of $I_d$ carry positive $O(1/N)$ Miller--Madow finite-sample bias when cohort sizes differ 13-fold ($62{,}690$~bp in non-memorized UCEs vs.\ $\sim 4{,}800$~bp in repeat classes), I estimated \emph{equal-bp null-subtracted excess MI} across lags $d \in [10, 50]$~bp by drawing 100 equal-length 4{,}500~bp subsamples from each cohort and subtracting the matched uShuffle null MI at the identical 4{,}500~bp sample size:
+\begin{equation}
+    \Delta\mathrm{MI}_{10\text{--}50} = \frac{1}{41}\sum_{d=10}^{50} \Bigl(\hat{I}_d^{(4500)} - \hat{I}_{d,\mathrm{null}}^{(4500)}\Bigr).
+    \label{eq:s_excess_mi}
+\end{equation}
+This confirms genuine long-lag redundancy in SINE/Alu ($+0.007746$~bits, 95\% CI $+0.007405$ to $+0.008103$), modest excess in LTR/ERVL ($+0.000532$~bits), and near-zero excess in non-memorized UCEs ($+0.000011$~bits, 95\% CI $-0.000298$ to $+0.000347$).
+
+\subsection*{1.5 Group Action of Hypothesis 2 ($\mathbb{Z}_2$ vs.\ $D_4$) and Boolean Epistasis}
+\addcontentsline{toc}{subsection}{1.5 Group Action of Hypothesis 2 and Boolean Epistasis}
+
+On a fixed-length span $S = A \cdot s \cdot B$ ($\Delta L = 0$, keeping all flanking distances fixed), the reverse-complement anti-homomorphism $\overline{u \cdot v} = \bar{v} \cdot \bar{u}$ ($\overline{\bar{u}} = u$) implies that global duplex inversion $\iota(S) = \overline{A \cdot s \cdot B} = \bar{B} \cdot \bar{s} \cdot \bar{A}$ generates $\mathbb{Z}_2 = \{\mathrm{id}, \iota\}$, physically rotating the double-stranded B-DNA cylinder $180^\circ$ onto its antiparallel strand. By contrast, word-order exchange $\pi_{\mathrm{swap}}(S) = B \cdot s \cdot A$ and single-word chirality inversions $\chi_A(S) = \bar{A} \cdot s \cdot B$, $\chi_B(S) = A \cdot s \cdot \bar{B}$ generate the order-8 dihedral group $D_4$ acting on the two words (leaving spacer $s$ uninverted).
+
+Relative epistasis between signed matched-track single knockouts $\Delta_A, \Delta_B$ and double knockout $\Delta_{AB}$ is $\epsilon_{\mathrm{rel}} = (|\Delta_{AB}| - |\Delta_A + \Delta_B|)/|\Delta_A + \Delta_B|$ (obligate AND-gate $\epsilon_{\mathrm{rel}} \le -0.20$; additive $|\epsilon_{\mathrm{rel}}| < 0.20$; redundant OR-gate/synergy $\epsilon_{\mathrm{rel}} \ge +0.20$).
+
+\subsection*{1.6 Nested 10.5 bp Harmonic $F$-Test with Multi-Test BH-FDR (Experiment B)}
+\addcontentsline{toc}{subsection}{1.6 Nested 10.5 bp Harmonic F-Test}
+
+Over $n$ spacing shifts $\Delta_i$, I compare a quadratic distance-drift null ($H_0: y_i = \beta_0 + \beta_1 \Delta_i + \beta_2 \Delta_i^2 + \varepsilon_i$, $p_0 = 3$) against the 10.5~bp harmonic alternative ($H_1: H_0 + \gamma_c \cos(2\pi\Delta_i/10.5) + \gamma_s \sin(2\pi\Delta_i/10.5)$, $p_1 = 5$) via the exact partial $F$-statistic:
+\begin{equation}
+    F = \frac{(\mathrm{RSS}_0 - \mathrm{RSS}_1) / 2}{\mathrm{RSS}_1 / (n - 5)} \sim F_{2,\, n-5} \quad \text{under } H_0,
+    \label{eq:s_ftest}
+\end{equation}
+paired with 5{,}000 residual permutations ($p_{\mathrm{perm}}$) and Benjamini--Hochberg FDR control across all 50 UCE sweep $\times$ modality tests ($q_{50}$) and all 60 tests including the 9-point neutral \texttt{chr2} sweep ($q_{60}$).
+
+\subsection*{1.7 Multi-Shuffle Desert Gain (H4), Complete 90-SNV Saturation (H3), and PWM Null Baseline}
+\addcontentsline{toc}{subsection}{1.7 Multi-Shuffle Desert Gain and Complete 90-SNV Saturation}
+
+In Simulation~S1, dividing a positive native chromatin shift ($+2.997$) by the absolute value of a negative uShuffle shift ($|-0.113|$) is mathematically invalid because it ignores sign reversal and diverges as the control approaches zero. I therefore replace fold ratios with the \textbf{signed net differential gain} against an ensemble of $R = 5$ independent dinucleotide-preserving uShuffle replicates:
+\begin{equation}
+    \Delta_{\mathrm{net},m}(S) = \Delta\Phi_m^{\mathrm{signed}}\bigl(T_{\mathrm{desert}}(S)\bigr) - \bar{\Delta}_{m,\mathrm{uShuffle}}(S), \qquad
+    \bar{\Delta}_{m,\mathrm{uShuffle}}(S) = \frac{1}{5}\sum_{r=1}^{5} \Delta\Phi_m^{\mathrm{signed}}\bigl(T_{\mathrm{desert}}(\tilde{S}^{(r)})\bigr).
+    \label{eq:s_s1_net}
+\end{equation}
+In Simulation~S2, across all $10 \times 3 = 30$ SNVs per 10~bp word ($n=90$ SNVs total), $r_{i,b} = |\Delta\Phi_{\mathrm{chrom}}^{\max}(w^{(i\to b)})|/E_{\mathrm{KO}_{10}}$ with $E_{\mathrm{KO}_{10}} = 1.2509$ (\textit{PAX6} w350), $0.1507$ (\textit{uc.108} w290), and $1.0725$ (\textit{CRY1} repeat). Extreme-tail hypersensitivity is compared by two-sided Fisher exact test on $f_{\ge 0.8}$ ($2/30$ vs.\ $12/30$, $p = 4.77 \times 10^{-3}$, $\mathrm{OR} = 0.107$). Note that an additive position weight matrix (PWM) with 5--6 informative core positions and 4--5 degenerate flanks also yields $\eta < 0.5$ and high positional selectivity; distinguishing specialized Soft-ECC redundancy from canonical motif degeneracy therefore requires wet-lab combinatorial double-mutant testing.
+
+\subsection*{1.8 Covariate-Adjusted gnomAD Regression, Locus-Cluster Bootstrap, GWAS Poisson Null, and lentiMPRA FDR}
+\addcontentsline{toc}{subsection}{1.8 Covariate-Adjusted gnomAD, GWAS Poisson Null, and lentiMPRA FDR}
+
+To test whether Evo 2 memorization predicts gnomAD SNV counts independently of mutability across the 325 Bejerano UCEs, I fit a Poisson generalized linear model with log-length offset and HC3 heteroskedasticity-consistent standard errors:
+\begin{equation}
+    \ln \mathbb{E}[K_i] = \ln L_i + \beta_0 + \beta_1 \mathbb{I}[\mathrm{Mem}_i] + \beta_2\,\mathrm{CpG}_i + \beta_3\,\mathrm{GC}_i + \beta_4\,\mathbb{I}[\mathrm{Intergenic}_i] + \beta_5\,r_{\mathrm{flank},i},
+    \label{eq:s_pois}
+\end{equation}
+yielding $\hat{\beta}_1 = +0.0150$, $\mathrm{RR} = 1.0151$, $p = 0.670$ (ns). To avoid nucleotide-level pseudoreplication across compartments, I evaluated paired within-UCE Wilcoxon signed-rank tests ($n=71$ dark-word UCEs) and 10{,}000-resample locus-cluster bootstraps (resampling whole UCEs and neutral loci with replacement to form empirical rate ratios and 95\% percentile CIs). For GWAS boundary mapping, computing the exact merged non-overlapping union span of $\pm 50$~kb flanks excluding UCE cores ($L_{\mathrm{flank}} = 25{,}194{,}022$~bp, containing $k = 364$ unique rsIDs; rate $\lambda = 0.014448$/kb) gives expected core hits $\mu = \lambda \times 85.956 = 1.242$ and uniform Poisson probability $P(X=0) = e^{-\mu} = 0.2888$ (ns). Finally, GC-controlled lentiMPRA OLS effects ($\log_2$ RNA/DNA) across all 15 tests ($5 \text{ 6-mers} \times 3 \text{ cell types}$) were corrected jointly using Benjamini--Hochberg FDR ($q_{\mathrm{FDR},15}$).
+
+% ==============================================================================
+\clearpage
+\section*{Supplementary Note 2: Extended Methods and Reproducibility Pipeline}
+\addcontentsline{toc}{section}{Supplementary Note 2: Extended Methods and Reproducibility Pipeline}
+% ==============================================================================
+
+All computational stages are organized into 15 modular Python scripts under \texttt{scripts/} orchestrated by a deterministic GNU \texttt{Makefile}, generating 52 curated data artifacts in \texttt{data/} and 6 matched PNG/SVG publication figures in \texttt{assets/}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Complete 15-script reproducible pipeline inventory.} Archived under \texttt{scripts/} at \url{https://github.com/nahuelaquiles/dna-ultraconserved-regulatory-grammar}.}
+    \label{tab:s_pipeline}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Script} & \textbf{Core Function} & \textbf{Primary Curated Outputs} \\
+        \midrule
+        \texttt{01\_build\_uce\_cohort.py} & Exon audit of 481 Bejerano UCEs; 459-locus cohort & \texttt{bejerano\_481\_exon\_audit.csv} \\
+        \texttt{02\_annotate\_regulatory\_atlas.py} & phyloP, JASPAR, ENCODE/ReMap ChIP, VISTA mapping & \texttt{vista\_invivo\_benchmark\_summary.csv} \\
+        \texttt{03\_evo2\_memorization\_and\_ko.py} & Bidirectional Evo 2-7B scoring \& uShuffle FDR words & \texttt{evo2\_genomewide\_memorization.csv}, \texttt{genomewide\_grammar\_words.csv} \\
+        \texttt{03b\_cryptanalytic\_period\_finding.py} & FFT periodograms, $H_1$--$H_6$, IC, MI, 6-mer perm. & \texttt{cryptanalytic\_forensics\_summary.csv}, \texttt{qft\_fft\_periodogram.csv} \\
+        \texttt{04\_gnomad\_selection\_validation.py} & gnomAD v4 / UKB variant query across 398 loci & \texttt{gnomad\_compartment\_selection\_summary.csv} \\
+        \texttt{05\_clinvar\_gwas\_mapping.py} & ClinVar ($\pm 250$~bp) \& GWAS Catalog ($\pm 50$~kb) & \texttt{clinvar\_uce\_mapped\_variants.csv}, \texttt{gwas\_uce\_mapped\_variants.csv} \\
+        \texttt{06\_wetlab\_mpra\_benchmark.py} & GC-controlled OLS over 214{,}064 lentiMPRA elements & \texttt{lentimpra\_dark\_kmer\_gc\_controlled.csv} \\
+        \texttt{06b\_alphagenome\_cross\_validation.py} & Pilot AlphaGenome calibration \& API validation & \texttt{alphagenome\_probe.csv} \\
+        \texttt{07\_alphagenome\_grammar\_suite.py} & AlphaGenome 1~Mb Exps A--D (primary suite) & \texttt{alphagenome\_exp\{A,B,C,D\}*.csv} \\
+        \texttt{07b\_borzoi\_cross\_validation.py} & Four-replicate Borzoi Panels A--D (55 base variants) & \texttt{borzoi\_panel\{A,B,C,D\}*.csv}, \texttt{three\_model\_concordance\_correlations.csv} \\
+        \texttt{10a\_alphagenome\_revision\_completions.py} & Complete \textit{CRY1} pos 6--10 S2 + 5-rep S1 uShuffles & \texttt{alphagenome\_expD\_S1\_multishuffle\_*.csv}, updated S2 \\
+        \texttt{10b\_borzoi\_revision\_completions.py} & Borzoi Panel C \textit{HOXD13} + Panel D matched shuffles & Updated \texttt{borzoi\_panel\{C,D\}*.csv} ($N=62$ total) \\
+        \texttt{10c\_compile\_peer\_review\_audits.py} & Exp A/B/lentiMPRA BH-FDR \& covariate audits & \texttt{peer\_review\_exp\{A,B\}\_fdr\_audit.csv} \\
+        \texttt{08\_design\_mpra\_library.py} & 230~nt lentiMPRA pool (424 constructs $\times$ 15 BCs) & \texttt{mpra\_construct\_catalog.csv}, \texttt{mpra\_validation\_oligo\_library.\{tsv,fasta\}} \\
+        \texttt{09\_generate\_publication\_figures.py} & Deterministic PNG + SVG generation for Figs.\ 1--6 & \texttt{assets/fig1\_*}--\texttt{fig6\_*.\{png,svg\}} \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\subsection*{2.1 Variant Count Accounting and Pilot Provenance}
+\begin{itemize}
+    \item \textbf{AlphaGenome 339 Primary Evaluations (336 Unique Alleles; 360 Total Scored):} Primary tables sum to $72\text{ (Exp A)} + 124\text{ (Exp B)} + 40\text{ (Exp C)} + 13\text{ (Exp D-S1)} + 90\text{ (Exp D-S2)} = 339$ scored rows; three 10~bp knockouts (\textit{PAX6} w330, \textit{PAX6} w350, \textit{HOXD13} w660) appear in both Exp~A and Exp~C, giving 336 unique primary alleles. Adding 21 new multi-shuffle replicates in \texttt{alphagenome\_expD\_S1\_multishuffle\_audit.csv} brings total scored AlphaGenome evaluations to 360.
+    \item \textbf{Four-Replicate Borzoi 62 Matched Variants:} Panels A ($n=24$), B ($n=17$), C ($n=15$, covering \textit{PAX6}, \textit{IRX6}, and \textit{HOXD13}), and D ($n=6$, centered 48~bp cassettes with matched uShuffle controls for \textit{PAX6}, \textit{IRX6}, and \textit{CRY1}).
+    \item \textbf{Pilot Anchor Disjointness:} Four of the 12 wider developmental anchor intervals from the author's prior unpublished 14-locus pilot overlap 6 of the 325 non-exonic Bejerano UCEs; all cohort totals and statistical tests keep the 325 Bejerano UCEs strictly separate from the 12 pilot anchors to avoid double-counting.
+\end{itemize}
+
+% ==============================================================================
+\clearpage
+\section*{Supplementary Note 3: Extended Results and Supplementary Tables S1--S9}
+\addcontentsline{toc}{section}{Supplementary Note 3: Extended Results and Supplementary Tables S1--S9}
+% ==============================================================================
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Complete 459-locus GRCh38 cohort Evo 2-7B memorization and conservation breakdown.} Source: \texttt{data/evo2\_genomewide\_memorization.csv}.}
+    \label{tab:s1_cohort}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        \textbf{Category} & \textbf{Subcategory} & \textbf{$n$} & \textbf{Memorized (\%)} & \textbf{Strand Asym.} & \textbf{Median KO (nats)} & \textbf{Median phyloP100} \\
+        \midrule
+        Bejerano Non-Exonic UCE & Intronic          & 266 & 64 (24.1\%)  & 57 & 0.5040  & 5.949 \\
+        Bejerano Non-Exonic UCE & Intergenic        &  59 & 22 (37.3\%)  & 20 & 0.9672  & 5.720 \\
+        \textit{Bejerano Subtotal} & \textit{All non-exonic} & \textit{325} & \textit{86 (26.5\%)} & \textit{77} & \textit{0.5696} & \textit{5.922} \\
+        \midrule
+        Pilot Anchor UCE        & Discovery         &   6 &  2 (33.3\%)  &  1 & 0.3251  & 4.995 \\
+        Pilot Anchor UCE        & Holdout           &   6 &  0 (0.0\%)   &  0 & 0.1171  & 5.239 \\
+        Clean Neutral Control   & Intergenic rmsk=0 &  60 &  2 (3.3\%)   &  0 & 0.2169  & $-0.067$ \\
+        Repeat Control          & LINE-1            &  20 & 20 (100.0\%) &  5 & 12.3300 & $-0.008$ \\
+        Repeat Control          & LTR/ERVL-MaLR     &  20 & 20 (100.0\%) &  6 & 13.2178 & $-0.064$ \\
+        Repeat Control          & SINE/Alu          &  20 & 20 (100.0\%) &  1 & 20.6757 & $-0.110$ \\
+        Pilot Benchmark         & \textit{CRY1} Intron 1 & 1 & 1 (100.0\%) & 0 & 13.4123 & 0.091 \\
+        Pilot Benchmark         & Neutral Desert    &   1 &  1 (100.0\%) &  0 & 2.1631  & 0.454 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Five-tier taxonomy of all 1{,}124 FDR-calibrated ($q < 0.05$, $z_{\mathrm{clean}} \ge 2.5$) 10~bp grammar words.} Source: \texttt{data/genomewide\_grammar\_words.csv}. Among 78 word-bearing Bejerano UCEs, 76 (97.4\%) are Evo 2-memorized (1{,}066/1{,}073 words; Fisher $\mathrm{OR}=900.6, p=3.21\times 10^{-60}$).}
+    \label{tab:s2_words}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Taxonomy Tier} & \textbf{Bejerano 325 (All)} & \textbf{Bejerano Non-Repeat (\%)} & \textbf{Pilot Anchors} & \textbf{Dark Syntax Tier} \\
+        \midrule
+        \texttt{Class\_I\_Known\_Motif} (JASPAR $\ge 500$)    & 339 & 339 (31.83\%) & 14 & Canonical motif \\
+        \texttt{Class\_IIb\_ChIP\_Dark\_SubJ500}              & 640 & 640 (60.09\%) & 18 & Sub-threshold (J400--499, ChIP+) \\
+        \texttt{Class\_IIb\_ChIP\_Dark\_ZeroJ400}             &  70 &  70 (6.57\%)  &  1 & Strictly motifless (ZeroJ400, ChIP+) \\
+        \texttt{Class\_IIa\_SubThresh\_Dark\_J400\_499}       &  13 &  13 (1.22\%)  & 14 & Sub-threshold (J400--499, ChIP$-$) \\
+        \texttt{Class\_IIa\_Strict\_Dark\_ZeroJ400}           &   0 &   0 (0.00\%)  &  2 & Strictly motifless (ZeroJ400, ChIP$-$) \\
+        \texttt{Class\_IV\_Unconserved} ($\mathrm{phyloP}<2$) &   3 &   3 (0.28\%)  &  1 & Unconserved \\
+        \texttt{Repeat\_Element} (RepeatMasker)               &   8 & --- (excluded)&  1 & Excluded repeat \\
+        \midrule
+        \textbf{Total}                                        & \textbf{1{,}073} & \textbf{1{,}065 (Dark: 723 = 67.89\%)} & \textbf{51} & --- \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{AlphaGenome Experiment A ($N=72$ strictly unique loci) full modality medians, two-sided $p$-values, 15-test BH-FDR ($q_{15}$), and LoF polarities.} Source: \texttt{data/peer\_review\_expA\_fdr\_audit.csv}. Direct \texttt{ZeroJ400} vs.\ Class~I MWU: \texttt{RNA\_SEQ} $p=0.363$, \texttt{Max\_Chromatin} $p=0.00161$, \texttt{CONTACT\_MAPS} $p=5.28\times 10^{-5}$.}
+    \label{tab:s3_expA}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccccccc@{}}
+        \toprule
+        \textbf{Group ($n$ unique loci)} & \textbf{RNA Med.\ (Fold)} & \textbf{RNA $p_{\mathrm{two}}$ ($q_{15}$)} & \textbf{Contact Med.\ (Fold)} & \textbf{Cont.\ $p_{\mathrm{two}}$ ($q_{15}$)} & \textbf{Chrom.\ $p_{\mathrm{two}}$ ($q_{15}$)} & \textbf{DNase LoF} & \textbf{ATAC LoF} \\
+        \midrule
+        Class~I Known (12)          & 0.02174 ($2.93\times$) & $7.36\times 10^{-4}$ (\textbf{0.0055}) & 0.00220 ($2.40\times$) & 0.0209 (0.0627) & 0.271 (0.482) & 8/12 (66.7\%) & 8/12 (66.7\%) \\
+        Dark \texttt{SubJ500} (16)  & 0.01821 ($2.46\times$) & $2.96\times 10^{-3}$ (\textbf{0.0148}) & 0.00168 ($1.83\times$) & 0.0118 (\textbf{0.0441}) & 0.295 (0.482) & 10/16 (62.5\%) & 9/16 (56.2\%) \\
+        Dark \texttt{ZeroJ400} (18) & 0.01964 ($2.65\times$) & $4.26\times 10^{-4}$ (\textbf{0.0055}) & 0.00121 ($1.32\times$) & 0.0946 (0.2365) & 0.857 (0.857) & 9/18 (50.0\%) & 9/18 (50.0\%) \\
+        Class~III Blind (8)         & 0.00918 ($1.24\times$) & 0.321 (0.482)                          & 0.00114 ($1.24\times$) & 0.606 (0.699)   & 0.673 (0.721) & 5/8 (62.5\%)  & 5/8 (62.5\%)  \\
+        Repeat Control (9)          & 0.00877 ($1.18\times$) & 0.427 (0.533)                          & 0.00113 ($1.23\times$) & 0.133 (0.286)   & 0.427 (0.533) & 0/9 (0.0\%)   & 0/9 (0.0\%)   \\
+        Neutral Control (9)         & 0.00741 ($1.00\times$) & ---                                    & 0.00092 ($1.00\times$) & ---             & ---           & 2/9 (22.2\%)  & 3/9 (33.3\%)  \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Experiment B nested 10.5~bp harmonic $F$-test audit (AlphaGenome 50-test UCE BH-FDR, 60-test BH-FDR with neutral \texttt{chr2} sweep, and Borzoi Panel~B sparse harmonic $F$-tests).} Source: \texttt{data/peer\_review\_expB\_fdr\_audit.csv} and \texttt{borzoi\_panelB\_helical\_crossval.csv}.}
+    \label{tab:s4_expB}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccccccc@{}}
+        \toprule
+        \textbf{Sweep ID (Model)} & \textbf{Modality Metric} & \textbf{$n$} & \textbf{$R_0^2$} & \textbf{$R_1^2$} & \textbf{$\Delta R^2$} & \textbf{$F$-stat} & \textbf{$p_F$} & \textbf{$q_{50}$ ($q_{60}$)} \\
+        \midrule
+        \textit{BTRC\_ins1} (AG)        & \texttt{CHIP\_HISTONE\_max\_abs} & 20 & 0.5241 & 0.8375 & 0.3135 & 13.5046 & 0.00054 & \textbf{0.0270} (\textbf{0.0324}) \\
+        \textit{HOXD13\_ins1} (AG)      & \texttt{DNASE\_matched\_abs}     & 27 & 0.8866 & 0.9378 & 0.0512 &  8.6384 & 0.00183 & \textbf{0.0458} (0.0549) \\
+        \textit{HOXD13\_ins1} (AG)      & \texttt{DNASE\_max\_abs}         & 27 & 0.8738 & 0.9216 & 0.0478 &  6.4049 & 0.00674 & 0.1123 (0.1347) \\
+        \textit{HOXD13\_ins1} (AG)      & \texttt{CHIP\_TF\_matched\_abs}  & 27 & 0.8592 & 0.9072 & 0.0480 &  5.4314 & 0.01255 & 0.1257 (0.1509) \\
+        \textit{BTRC\_ins1} (AG)        & \texttt{CHIP\_TF\_max\_abs}      & 20 & 0.6157 & 0.7943 & 0.1786 &  6.0798 & 0.01257 & 0.1257 (0.1509) \\
+        \textit{PAX6\_ins1} (AG)        & \texttt{DNASE\_matched\_abs}     & 27 & 0.2107 & 0.2705 & 0.0598 &  0.8602 & 0.43744 & 0.7669 (0.7787) \\
+        \textit{IRX6\_ins1} (AG)        & \texttt{DNASE\_matched\_abs}     & 27 & 0.1627 & 0.2252 & 0.0626 &  0.8477 & 0.44253 & 0.7669 (0.7787) \\
+        \textit{Neutral\_chr2\_ctrl} (AG) & \texttt{CHIP\_HISTONE\_max\_abs} (min $p$) & 9 & 0.9635 & 0.9910 & 0.0276 & 6.1300 & 0.06052 & --- (0.4913) \\
+        \textit{Neutral\_chr2\_ctrl} (AG) & \texttt{DNASE\_matched\_abs}     &  9 & 0.4816 & 0.8472 & 0.3656 &  4.7857 & 0.08687 & --- (0.4913) \\
+        \midrule
+        \textit{PAX6\_ins1} (Borzoi)    & \texttt{bz\_ATAC\_max}           & 13 & ---    & ---    & ---    &  1.02   & 0.395   & ns (sparse) \\
+        \textit{PAX6\_ins1} (Borzoi)    & \texttt{bz\_DNASE\_max}          & 13 & ---    & ---    & ---    &  1.04   & 0.389   & ns (sparse) \\
+        \textit{BTRC\_ins1} (Borzoi)    & \texttt{bz\_ATAC\_max}           &  4 & ---    & ---    & ---    &  1.91   & 0.456   & ns (sparse) \\
+        \textit{BTRC\_ins1} (Borzoi)    & \texttt{bz\_DNASE\_max}          &  4 & ---    & ---    & ---    & 10.00   & 0.218   & ns (sparse) \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Experiment C flanking NOT-gate 6-mer insertion perturbations in AlphaGenome ($n=8$).} Source: \texttt{data/alphagenome\_expC\_syntax\_and\_logic.csv}.}
+    \label{tab:s5_notgate}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        \textbf{Host Enhancer Flank} & \textbf{Inserted 6-mer (Role)} & \textbf{ATAC Signed} & \textbf{DNase Signed} & \textbf{ChIP-TF Signed} & \textbf{RNA Signed} & \textbf{Chrom.\ Max} \\
+        \midrule
+        \textit{PAX6} flank375   & \texttt{CTTGTC} (lentiMPRA Repressor) & $+0.4169$ & $+0.4838$ & $+0.3679$ & $+0.0352$ & 0.4838 \\
+        \textit{PAX6} flank375   & \texttt{ACCACT} (lentiMPRA Repressor) & $+0.3637$ & $+0.2893$ & $-0.3355$ & $+0.0173$ & 0.3637 \\
+        \textit{PAX6} flank375   & \texttt{GTCAAA} (lentiMPRA Activator) & $-0.3140$ & $-0.3173$ & $-0.3652$ & $+0.0157$ & 0.3652 \\
+        \textit{PAX6} flank375   & \texttt{TCATAG} (Neutral Control)     & $+0.5031$ & $+0.3808$ & $-0.4160$ & $-0.0168$ & 0.5031 \\
+        \midrule
+        \textit{HOXD13} flank680 & \texttt{CTTGTC} (lentiMPRA Repressor) & $-0.1723$ & $-0.3560$ & $+0.2876$ & $-0.0105$ & 0.3560 \\
+        \textit{HOXD13} flank680 & \texttt{ACCACT} (lentiMPRA Repressor) & $-0.5443$ & $-0.6220$ & $-0.6179$ & $-0.0232$ & 0.6220 \\
+        \textit{HOXD13} flank680 & \texttt{GTCAAA} (lentiMPRA Activator) & $-0.3369$ & $-0.4338$ & $-0.3168$ & $+0.0160$ & 0.4338 \\
+        \textit{HOXD13} flank680 & \texttt{TCATAG} (Neutral Control)     & $-0.3535$ & $-0.4525$ & $-0.3770$ & $-0.0175$ & 0.4525 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Simulation S1 5-replicate multi-shuffle desert transplantation (AlphaGenome 60~bp and Borzoi 48~bp) and complete 90-SNV Simulation S2 saturation summary.} Sources: \texttt{alphagenome\_expD\_S1\_multishuffle\_summary.csv}, \texttt{borzoi\_panelD\_transplantation\_crossval.csv}, and \texttt{alphagenome\_expD\_S2\_ecc\_summary.csv}.}
+    \label{tab:s6_expD}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        \multicolumn{7}{@{}l}{\textbf{Part A: Simulation S1 Signed Neutral-Desert Transplantation (AlphaGenome 60~bp vs.\ 5-Replicate uShuffle Mean $\pm$ SD)}} \\
+        \midrule
+        \textbf{Donor Cassette} & \textbf{Native ATAC} & \textbf{5-Rep uShuf ATAC} & \textbf{Net $\Delta_{\mathrm{ATAC}}$} & \textbf{Native DNase} & \textbf{5-Rep uShuf DNase} & \textbf{Net $\Delta_{\mathrm{DNase}}$} \\
+        \midrule
+        \textit{PAX6} (60~bp)          & $+2.9969$ & $+0.2424 \pm 0.6281$ & \textbf{$+2.7545$} & $+2.6824$ & $+0.8168 \pm 1.8023$ & \textbf{$+1.8655$} \\
+        \textit{IRX6} (60~bp)          & $+0.9088$ & $+0.6140 \pm 0.2158$ & $+0.2948$          & $+2.3875$ & $+0.7720 \pm 0.1256$ & \textbf{$+1.6155$} \\
+        \textit{HOXD13} (60~bp)        & $+1.2767$ & $+0.8441 \pm 0.3414$ & $+0.4326$          & $+1.2641$ & $+1.0585 \pm 0.0903$ & $+0.2055$ \\
+        \textit{uc.108} (\texttt{ZeroJ400}) & $+0.1300$ & $+0.2857 \pm 0.3611$ & $-0.1557$    & $+0.2417$ & $+0.3584 \pm 0.4067$ & $-0.1167$ \\
+        \textit{CRY1} ERVL Repeat      & $+0.9571$ & $+0.8959 \pm 0.6466$ & $+0.0612$          & $+1.2388$ & $+1.2450 \pm 1.1129$ & $-0.0062$ \\
+        \midrule
+        \multicolumn{7}{@{}l}{\textbf{Part B: Borzoi Panel~D Matched 48~bp Desert Transplantation ($N=6$ Variants)}} \\
+        \midrule
+        \textbf{Matched Pair (48~bp)} & \textbf{Native Chrom.} & \textbf{uShuf Chrom.} & \textbf{Chrom.\ Ratio} & \textbf{Native $\log D_2$} & \textbf{uShuf $\log D_2$} & \textbf{$\log D_2$ Ratio} \\
+        \midrule
+        \textit{PAX6} Native vs.\ \textit{PAX6} uShuffle & 0.03503 & 0.00176 & \textbf{19.94$\times$} & 5.527  & 0.00606 & \textbf{912.0$\times$} \\
+        \textit{IRX6} Native vs.\ \textit{IRX6} uShuffle & 0.00472 & 0.00678 & 0.70$\times$           & 1.860  & 0.00938 & \textbf{198.3$\times$} \\
+        \textit{CRY1} Native vs.\ \textit{CRY1} uShuffle & 0.00631 & 0.00293 & 2.16$\times$           & 0.0151 & 0.01465 & 1.03$\times$ (Null) \\
+        \midrule
+        \multicolumn{7}{@{}l}{\textbf{Part C: Complete 90-SNV Simulation S2 Saturation Mutagenesis (Positions 1--10, 30/30 SNVs Each)}} \\
+        \midrule
+        \textbf{Target Word (Group)} & \textbf{$n$ SNVs} & \textbf{$E_{\mathrm{KO}_{10}}$ Chrom.} & \textbf{Median $\eta$ (IQR)} & \textbf{Frac.\ $<50\%$} & \textbf{Frac.\ $\ge 80\%$} & \textbf{Pos.\ Selectivity (CV)} \\
+        \midrule
+        \textit{PAX6} w350 (\texttt{SubJ500})   & 30 (pos 1--10) & 1.2509 & 0.3821 (0.3074) & \textbf{66.7\%} & \textbf{6.7\%}  & $2.86\times$ (0.390) \\
+        \textit{uc.108} w290 (\texttt{ZeroJ400})& 30 (pos 1--10) & 0.1507 & 0.5933 (0.4027) & 33.3\%          & 26.7\%          & $1.98\times$ (0.225; low KO) \\
+        \textit{CRY1} Repeat (\texttt{Repeat})  & 30 (pos 1--10) & 1.0725 & 0.4695 (0.8926) & 50.0\%          & \textbf{40.0\%}$^\dagger$ & $14.96\times$ (0.683; polarized) \\
+        \bottomrule
+        \multicolumn{7}{@{}l}{\footnotesize $^\dagger$ \textit{PAX6} vs.\ \textit{CRY1} full-word median MWU $p = 0.464$ (ns); extreme-tail ($\ge 0.80$) Fisher exact $p = 4.77 \times 10^{-3}$ ($\mathrm{OR} = 0.107$).}
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{ClinVar UCE-core variants, nearest GWAS/UKB flanking signals (Poisson null audit), and upgraded 6{,}360-oligo lentiMPRA library QC.} Sources: \texttt{clinvar\_uce\_mapped\_variants.csv}, \texttt{gwas\_uce\_mapped\_variants.csv}, and \texttt{mpra\_library\_summary.csv}.}
+    \label{tab:s7_clin_mpra}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        \multicolumn{6}{@{}l}{\textbf{Part A: ClinVar Variants Inside Exon-Filtered UCE Cores (2/183 Within $\pm 250$~bp; Flanking P/LP Reflect Coding Ascertainment)}} \\
+        \midrule
+        \textbf{ClinVar ID} & \textbf{GRCh38 Coordinate} & \textbf{Allele} & \textbf{Significance} & \textbf{Locus (Gene)} & \textbf{Condition} \\
+        \midrule
+        2839784 & \texttt{chr2:144403896} & A$>$T & Likely benign & \textit{uc.76} (\textit{ZEB2})  & Mowat--Wilson syndrome \\
+        4336658 & \texttt{chr7:26690121}  & G$>$A & Unknown       & \textit{uc.211} (\textit{SKAP2}) & AML / stomach neoplasm \\
+        \midrule
+        \multicolumn{6}{@{}l}{\textbf{Part B: Closest GWAS Catalog / UKB Flanking Variants (0 Core Hits vs.\ Uniform Poisson Null $E=1.242, P=0.289$, ns)}} \\
+        \midrule
+        \textbf{rsID} & \textbf{Distance to UCE} & \textbf{Locus (Gene)} & \textbf{GWAS $p$} & \textbf{Reported Trait} & \textbf{Compartment} \\
+        \midrule
+        \texttt{rs72623843} & 199~bp & \textit{uc.451} (\textit{TSHZ3}) & $6\times 10^{-8}$  & Gut microbial network clusters & \texttt{Cis\_5kb\_Flank} \\
+        \texttt{rs2909}     & 249~bp & \textit{uc.452} (\textit{TSHZ3}) & $6\times 10^{-34}$ & Lung function (FEV1/FVC)       & \texttt{Cis\_5kb\_Flank} \\
+        \texttt{rs34291892} & 280~bp & \textit{uc.223} (\textit{FOXP2}) & $7\times 10^{-12}$ & Neck or shoulder pain          & \texttt{Cis\_5kb\_Flank} \\
+        \texttt{rs10255943} & 412~bp & \textit{uc.225} (\textit{FOXP2}) & $3\times 10^{-17}$ & Insomnia                       & \texttt{Cis\_5kb\_Flank} \\
+        \texttt{rs71149745} & 675~bp & \textit{uc.222} (\textit{FOXP2}) & $7\times 10^{-13}$ & IGF-1 (UKB data field 30770)   & \texttt{Cis\_5kb\_Flank} \\
+        \midrule
+        \multicolumn{6}{@{}l}{\textbf{Part C: Upgraded 230~nt Pooled lentiMPRA Library QC (170~bp Inserts, 15 Barcodes Each = 6{,}360 Oligos; 100\% \textit{SbfI}-Free)}} \\
+        \midrule
+        \textbf{Module} & \textbf{Constructs} & \textbf{Barcoded Oligos} & \textbf{Mean GC} & \textbf{6-Enz.\ Free (\%)} & \textbf{No 7~bp Homopol.\ (\%)} \\
+        \midrule
+        Mod1: Dark-Syntax Catalog        & 144 & 2{,}160 & 0.3944 & 80.56\% & 92.36\% \\
+        Mod2: Helical-Phase 1~bp Sweeps  & 130 & 1{,}950 & 0.3596 & 98.46\% & 66.92\% \\
+        Mod3: $\mathbb{Z}_2$ Syntax \& Logic & 46 & 690  & 0.3623 & 91.30\% & 60.87\% \\
+        Mod4: Neutral-Desert Transplant  &  14 &   210   & 0.4017 & 100.00\% & 100.00\% \\
+        Mod5: Complete 90-SNV Saturation &  90 & 1{,}350 & 0.3898 & 98.89\% & 66.67\% \\
+        \midrule
+        \textbf{Total Library}           & \textbf{424} & \textbf{6{,}360} & \textbf{0.3795} & \textbf{91.75\% (389/424)} & \textbf{75.94\% (322/424)} \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Locus-level and multivariate gnomAD v4 peer-review sensitivity audits.} Summarizing CpG/context-adjusted memorization regressions, paired within-UCE Wilcoxon tests ($n=71$ dark-word UCEs), and 10{,}000-resample locus-cluster bootstrap rate ratios.}
+    \label{tab:s8_gnomad_audit}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Statistical Audit Test} & \textbf{Effect Estimate} & \textbf{95\% CI / Comparison} & \textbf{Two-Sided $p$} \\
+        \midrule
+        Memorized vs.\ Non-Mem.\ UCE CpG fraction ($n=86$ vs.\ 239)   & $2.09\times$ ($3.77\%$ vs.\ $1.81\%$) & MWU test & $4.48 \times 10^{-8}$ \\
+        Memorized vs.\ Non-Mem.\ $\pm 100$~bp flank SNV/kb            & $230.0$ vs.\ $190.0$/kb & MWU test & $3.55 \times 10^{-7}$ \\
+        Multivariate Poisson-HC3 (\texttt{is\_memorized}, $n=325$)    & $\beta = +0.0150$ ($\mathrm{RR} = 1.015$) & Adj.\ CpG, GC, intergenic, flank & 0.670 (ns) \\
+        Multivariate OLS-HC3 (\texttt{is\_memorized}, $n=325$)        & $\beta = +3.07$ SNVs/kb & Adj.\ CpG, GC, intergenic, flank & 0.626 (ns) \\
+        \midrule
+        Paired within-UCE Dark Indel vs.\ Same-UCE Non-Word ($n=71$)  & Med.\ $7.14$ vs.\ $13.51$/kb & Paired Wilcoxon & \textbf{0.0107} \\
+        Paired within-UCE Dark Indel vs.\ Same-UCE $\pm 100$~bp Flank & Med.\ $7.14$ vs.\ $25.00$/kb & Paired Wilcoxon & \textbf{$6.70 \times 10^{-9}$} \\
+        Paired within-UCE Dark SNV vs.\ Same-UCE Non-Word ($n=71$)    & Med.\ $188.24$ vs.\ $172.04$/kb & Paired Wilcoxon & 0.790 (ns) \\
+        Cluster-bootstrap Dark Indel vs.\ Neutral Core (10k draws)    & $\mathrm{RR} = 0.7547$ & [0.5623, 0.9808] & \textbf{0.0346} \\
+        Cluster-bootstrap Dark Indel vs.\ $\pm 100$~bp Flank (10k)    & $\mathrm{RR} = 0.3729$ & [0.2629, 0.5150] & \textbf{$< 10^{-4}$} \\
+        Cluster-bootstrap Dark Indel vs.\ All-325 UCE Non-Word (10k)  & $\mathrm{RR} = 0.8382$ & [0.6420, 1.0445] & 0.124 (ns) \\
+        Cluster-bootstrap Dark Common ($\ge 10^{-3}$) vs.\ Neutral    & $\mathrm{RR} = 0.4709$ & [0.2810, 0.7063] & \textbf{0.0002} \\
+        Cluster-bootstrap \texttt{ZeroJ400} Non-CpG SNV vs.\ Neutral  & $\mathrm{RR} = 0.9113$ & [0.7390, 1.0914] & 0.320 (ns) \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

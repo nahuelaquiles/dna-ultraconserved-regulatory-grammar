@@ -1,0 +1,15 @@
+metric,label,vista_pos_n,vista_neg_n,vista_pos_mean,vista_pos_median,vista_neg_mean,vista_neg_median,auroc,mwu_p
+phylop100_mean,phyloP100way mean,143,127,6.0932,6.0047,5.7972,5.853,0.5813,0.021137253594388193
+phylop470_mean,phyloP470way mean,143,127,8.8088,8.9183,8.7377,8.8137,0.5297,0.4008659963731649
+ko_dll_mean_nats,Evo 2 KO mean (nats),143,127,5.2769,0.6011,3.8587,0.4433,0.548,0.17332114517964115
+ko_dll_max_nats,Evo 2 KO max (nats),143,127,14.9234,3.7028,11.0604,3.0084,0.5785,0.025969417083999916
+info_bits_mean,Evo 2 info content (bits),143,127,0.2345,0.0973,0.2055,0.0999,0.4684,0.37009530637593646
+n_fdr_grammar_words,FDR grammar words (n),143,127,3.5315,0.0,2.4173,0.0,0.5327,0.197338611066182
+n_fdr_dark_words,FDR dark-syntax words (n),143,127,2.3217,0.0,1.7087,0.0,0.5232,0.35014071786626655
+jaspar500_frac,JASPAR>=500 coverage,143,127,0.1683,0.1607,0.1878,0.187,0.4392,0.08486834952972375
+any_chip_frac,ENCODE/ReMap ChIP coverage,143,127,0.9836,1.0,0.9734,1.0,0.5136,0.2620707573268327
+encode_chip_n_tfs,ENCODE ChIP TF count,143,127,5.6014,3.0,4.063,1.0,0.5813,0.01932506480976017
+remap_chip_n_tfs,ReMap ChIP TF count,143,127,44.993,26.0,31.9213,18.0,0.5992,0.00492111644668584
+length_bp,UCE length (bp),143,127,270.3776,244.0,259.4646,246.0,0.5277,0.43262917823448177
+is_memorized_binary,Evo 2 Memorized Flag,143,127,0.2657,,0.2126,,1.3404,0.32193089018845344
+has_dark_syntax_word,Has >=1 FDR Dark-Syntax Word,143,127,0.2238,,0.1811,,1.3036,0.44976452949401624

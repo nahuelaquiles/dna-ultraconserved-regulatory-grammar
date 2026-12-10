@@ -1,0 +1,5 @@
+cell_type,total_mpra_rows,bg_mean_log2,bg_median_log2,bg_active_rate,n_uce_overlaps,uce_mean_log2,uce_median_log2,uce_vs_bg_mwu_p,n_neutral_overlaps,neutral_mean_log2
+WTC11,56092,-0.5975,-0.83,0.3027,8,-1.0214,-1.389,0.1918883041863152,0,
+HepG2,139885,-0.2148,-0.355,0.4451,6,-0.41,-0.45,0.6339055826609046,0,
+K562,226254,-0.1518,-0.257,0.3855,28,-0.4965,-0.529,2.0904056296011088e-05,2,-0.363
+Joint,56981,-0.1923,-0.322,,4,-0.4615,-0.526,,0,

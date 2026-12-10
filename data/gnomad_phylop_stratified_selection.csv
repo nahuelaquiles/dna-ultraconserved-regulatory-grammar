@@ -1,0 +1,17 @@
+compartment,phylop100_bin,total_bp,snv_count,snv_per_kb,snv_noncpg_per_kb,singleton_frac,indel_per_kb
+UCE_ClassI_KnownMotif,lt4,330,83,251.52,190.16,0.4699,30.3
+UCE_ClassI_KnownMotif,4_to_6,763,164,214.94,189.12,0.6463,23.59
+UCE_ClassI_KnownMotif,6_to_8,1371,222,161.93,148.48,0.5991,14.59
+UCE_ClassI_KnownMotif,ge8,926,150,161.99,160.69,0.5733,16.2
+UCE_ClassII_Dark_All,lt4,1019,215,210.99,159.36,0.4744,13.74
+UCE_ClassII_Dark_All,4_to_6,2032,409,201.28,180.41,0.5746,11.81
+UCE_ClassII_Dark_All,6_to_8,2650,488,184.15,170.22,0.5717,12.45
+UCE_ClassII_Dark_All,ge8,1529,303,198.17,187.92,0.5512,12.43
+UCE_InterWord_Spacer,lt4,156,45,288.46,246.27,0.5111,25.64
+UCE_InterWord_Spacer,4_to_6,300,61,203.33,179.58,0.6721,26.67
+UCE_InterWord_Spacer,6_to_8,386,83,215.03,188.17,0.5904,12.95
+UCE_InterWord_Spacer,ge8,238,43,180.67,162.28,0.5349,12.61
+UCE_Core_Flanking_NonWord,lt4,13837,2949,213.12,175.12,0.5124,19.95
+UCE_Core_Flanking_NonWord,4_to_6,25518,4414,172.98,158.05,0.5648,15.6
+UCE_Core_Flanking_NonWord,6_to_8,24613,4016,163.17,154.03,0.5762,12.15
+UCE_Core_Flanking_NonWord,ge8,10288,1585,154.06,147.55,0.5716,13.61

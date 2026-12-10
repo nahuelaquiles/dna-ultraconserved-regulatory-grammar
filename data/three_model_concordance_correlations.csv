@@ -1,0 +1,13 @@
+subset,n,metric_x,metric_y,spearman_rho,p_value
+All_24,24,ag_chromatin_max,bz_chromatin_max,0.58,0.0029696991866361906
+All_24,24,ag_RNA_max,bz_RNA_max,0.4522,0.02652721363210366
+All_24,24,evo2_ko_dll_nats,bz_chromatin_max,0.1757,0.41165144697505396
+All_24,24,evo2_ko_dll_nats,ag_chromatin_max,-0.0383,0.8591175903218993
+NonRepeat_20,20,ag_chromatin_max,bz_chromatin_max,0.5985,0.005305836200418916
+NonRepeat_20,20,ag_RNA_max,bz_RNA_max,0.5113,0.02122064413322479
+NonRepeat_20,20,evo2_ko_dll_nats,bz_chromatin_max,0.2105,0.3729699095048001
+NonRepeat_20,20,evo2_ko_dll_nats,ag_chromatin_max,-0.0241,0.9197997451459456
+UCE_Words_16,16,ag_chromatin_max,bz_chromatin_max,0.3853,0.14054417737367633
+UCE_Words_16,16,ag_RNA_max,bz_RNA_max,0.3588,0.17230386289263253
+UCE_Words_16,16,evo2_ko_dll_nats,bz_chromatin_max,-0.1676,0.5348568245819436
+UCE_Words_16,16,evo2_ko_dll_nats,ag_chromatin_max,-0.4265,0.09949911193753977

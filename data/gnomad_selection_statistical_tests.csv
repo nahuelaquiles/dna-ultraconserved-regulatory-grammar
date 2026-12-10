@@ -1,0 +1,40 @@
+test,metric,group_a,group_b,effect_or_stat,p_value,note
+BejeranoUCE_vs_CleanNeutral,core_snv_per_kb,173.077,201.587,0.8586,1.1521426593152193e-06,n=325 vs 60
+BejeranoUCE_vs_CleanNeutral,core_indel_per_kb,13.289,14.9625,0.8882,0.12512056898399795,n=325 vs 60
+BejeranoUCE_vs_CleanNeutral,core_singleton_frac,0.5625,0.5366,1.0483,0.14560133281529977,n=325 vs 60
+BejeranoUCE_Core_vs_OuterFlank100bp,snv_per_kb_paired,173.077,195.0,0.8876,4.1074077887717557e-16,paired n=325
+MemorizedUCE_vs_NonMemUCE,core_snv_per_kb,184.219,168.182,1.0954,0.0019481361721846724,n=86 vs 239
+VISTA_Pos_vs_VISTA_Neg_UCE,core_snv_per_kb,170.306,177.358,0.9602,0.5650169262403105,n=143 vs 127
+UCE_ClassII_Dark_All_vs_Neutral_Clean_Core,nonCpG_snv_per_kb,175.4032,192.3499,0.8932,0.0025482278000169114,Fisher exact
+UCE_ClassII_Dark_All_vs_Neutral_Clean_Core,indel_per_kb,12.4481,16.6794,0.7431,0.015079066850456894,Fisher exact
+UCE_ClassII_Dark_All_vs_Neutral_Clean_Core,singleton_frac,0.5534,0.5475,1.0241,0.7234371150048304,Fisher exact
+UCE_ClassII_Dark_ZeroJ400_vs_Neutral_Clean_Core,nonCpG_snv_per_kb,153.1532,192.3499,0.7594,0.011703170565729325,Fisher exact
+UCE_ClassII_Dark_ZeroJ400_vs_Neutral_Clean_Core,indel_per_kb,14.2857,16.6794,0.8544,0.7620564555206762,Fisher exact
+UCE_ClassII_Dark_ZeroJ400_vs_Neutral_Clean_Core,singleton_frac,0.4844,0.5475,0.7765,0.17457046771896628,Fisher exact
+UCE_ClassI_KnownMotif_vs_Neutral_Clean_Core,nonCpG_snv_per_kb,164.7521,192.3499,0.8282,0.00021018494209881978,Fisher exact
+UCE_ClassI_KnownMotif_vs_Neutral_Clean_Core,indel_per_kb,18.5841,16.6794,1.1164,0.4211737594881496,Fisher exact
+UCE_ClassI_KnownMotif_vs_Neutral_Clean_Core,singleton_frac,0.588,0.5475,1.18,0.06965797280054761,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_Outer_Flank_100bp,nonCpG_snv_per_kb,175.4032,186.4979,0.9279,0.023719141877876538,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_Outer_Flank_100bp,indel_per_kb,12.4481,33.7538,0.3608,4.558335693878452e-28,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_Outer_Flank_100bp,singleton_frac,0.5534,0.5361,1.0722,0.2179265117853954,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_Core_Flanking_NonWord,nonCpG_snv_per_kb,175.4032,158.3213,1.1308,0.0002438119439167168,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_Core_Flanking_NonWord,indel_per_kb,12.4481,14.9887,0.8284,0.09171607913030011,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_Core_Flanking_NonWord,singleton_frac,0.5534,0.5572,0.9844,0.7997968966552692,Fisher exact
+UCE_ClassII_Dark_ZeroJ400_vs_UCE_Core_Flanking_NonWord,nonCpG_snv_per_kb,153.1532,158.3213,0.9615,0.7491689776756709,Fisher exact
+UCE_ClassII_Dark_ZeroJ400_vs_UCE_Core_Flanking_NonWord,indel_per_kb,14.2857,14.9887,0.9524,1.0,Fisher exact
+UCE_ClassII_Dark_ZeroJ400_vs_UCE_Core_Flanking_NonWord,singleton_frac,0.4844,0.5572,0.7464,0.10758517250555831,Fisher exact
+UCE_ClassI_KnownMotif_vs_UCE_Core_Flanking_NonWord,nonCpG_snv_per_kb,164.7521,158.3213,1.0486,0.31851436057008675,Fisher exact
+UCE_ClassI_KnownMotif_vs_UCE_Core_Flanking_NonWord,indel_per_kb,18.5841,14.9887,1.2444,0.09779200339181028,Fisher exact
+UCE_ClassI_KnownMotif_vs_UCE_Core_Flanking_NonWord,singleton_frac,0.588,0.5572,1.1342,0.13592571844736417,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_ClassI_KnownMotif,nonCpG_snv_per_kb,175.4032,164.7521,1.0784,0.18829661148127042,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_ClassI_KnownMotif,indel_per_kb,12.4481,18.5841,0.6657,0.01800261970311778,Fisher exact
+UCE_ClassII_Dark_All_vs_UCE_ClassI_KnownMotif,singleton_frac,0.5534,0.588,0.8679,0.15879825557008853,Fisher exact
+UCE_InterWord_Spacer_vs_Neutral_Clean_Core,nonCpG_snv_per_kb,187.6228,192.3499,0.9697,0.7425301818318766,Fisher exact
+UCE_InterWord_Spacer_vs_Neutral_Clean_Core,indel_per_kb,18.5185,16.6794,1.1123,0.623878193742037,Fisher exact
+UCE_InterWord_Spacer_vs_Neutral_Clean_Core,singleton_frac,0.5862,0.5475,1.1711,0.27399181695521724,Fisher exact
+UCE_InterWord_Spacer_vs_UCE_Outer_Flank_100bp,nonCpG_snv_per_kb,187.6228,186.4979,1.0074,0.9353461772731848,Fisher exact
+UCE_InterWord_Spacer_vs_UCE_Outer_Flank_100bp,indel_per_kb,18.5185,33.7538,0.5401,0.003676500178589623,Fisher exact
+UCE_InterWord_Spacer_vs_UCE_Outer_Flank_100bp,singleton_frac,0.5862,0.5361,1.226,0.1439927167045142,Fisher exact
+UCE_InterWord_Spacer_vs_UCE_Core_Flanking_NonWord,nonCpG_snv_per_kb,187.6228,158.3213,1.2278,0.012233782143212371,Fisher exact
+UCE_InterWord_Spacer_vs_UCE_Core_Flanking_NonWord,indel_per_kb,18.5185,14.9887,1.2399,0.3139535987085913,Fisher exact
+UCE_InterWord_Spacer_vs_UCE_Core_Flanking_NonWord,singleton_frac,0.5862,0.5572,1.1256,0.3868429171522596,Fisher exact

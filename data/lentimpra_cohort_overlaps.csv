@@ -1,0 +1,49 @@
+cell_type,locus_id,locus_category,locus_subcategory,chrom,locus_start,locus_end,mpra_element_id,mpra_category,mpra_start,mpra_end,overlap_bp,orientation,log2_rna_dna,active,locus_is_memorized,locus_ko_mean,locus_phylop100,locus_n_dark_words,locus_vista_positive
+WTC11,UCE_uc.297_chr10_100659463_100659826,UCE_bejerano_nonexonic,intronic,chr10,100659463,100659826,seq10397,potential enhancer,100659761,100659961,66,forward,-1.991,0.0,False,0.4596,6.3092,0,False
+WTC11,UCE_uc.297_chr10_100659463_100659826,UCE_bejerano_nonexonic,intronic,chr10,100659463,100659826,seq10397,potential enhancer,100659761,100659961,66,reverse,-1.907,0.0,False,0.4596,6.3092,0,False
+WTC11,UCE_uc.88_chr2_161238531_161238842,UCE_bejerano_nonexonic,intronic,chr2,161238531,161238842,seq42675,potential enhancer,161238710,161238910,133,forward,0.5,1.0,True,46.8555,6.2155,14,True
+WTC11,UCE_uc.88_chr2_161238531_161238842,UCE_bejerano_nonexonic,intronic,chr2,161238531,161238842,seq42675,potential enhancer,161238710,161238910,133,reverse,-0.394,0.0,True,46.8555,6.2155,14,True
+WTC11,UCE_uc.164_chr5_87944588_87944790,UCE_bejerano_nonexonic,intronic,chr5,87944588,87944790,seq60980,potential enhancer,87944645,87944845,146,reverse,0.306,1.0,False,0.4242,4.959,0,True
+WTC11,UCE_uc.195_chr6_97215480_97215752,UCE_bejerano_nonexonic,intronic,chr6,97215480,97215752,seq66588,potential enhancer,97215399,97215599,120,forward,-1.326,0.0,False,-0.1507,5.372,0,False
+WTC11,UCE_uc.195_chr6_97215480_97215752,UCE_bejerano_nonexonic,intronic,chr6,97215480,97215752,seq66588,potential enhancer,97215399,97215599,120,reverse,-1.907,0.0,False,-0.1507,5.372,0,False
+WTC11,UCE_uc.207_chr7_21771875_21772104,UCE_bejerano_nonexonic,intronic,chr7,21771875,21772104,seq69216,potential enhancer,21772044,21772244,61,forward,-1.452,0.0,False,0.3671,5.0432,0,True
+HepG2,UCE_uc.329_chr11_32176446_32176752,UCE_bejerano_nonexonic,intronic,chr11,32176446,32176752,DNasePeakNoPromoter9948,potential enhancer,32176294,32176494,49,forward,-0.86,0.0,False,0.4359,5.0489,0,True
+HepG2,UCE_uc.329_chr11_32176446_32176752,UCE_bejerano_nonexonic,intronic,chr11,32176446,32176752,DNasePeakNoPromoter9948,potential enhancer,32176294,32176494,49,reverse,-0.313,0.0,False,0.4359,5.0489,0,True
+HepG2,UCE_uc.88_chr2_161238531_161238842,UCE_bejerano_nonexonic,intronic,chr2,161238531,161238842,DNasePeakNoPromoter33870,potential enhancer,161238639,161238839,201,forward,-0.086,1.0,True,46.8555,6.2155,14,True
+HepG2,UCE_uc.88_chr2_161238531_161238842,UCE_bejerano_nonexonic,intronic,chr2,161238531,161238842,DNasePeakNoPromoter33870,potential enhancer,161238639,161238839,201,reverse,-0.917,0.0,True,46.8555,6.2155,14,True
+HepG2,UCE_uc.122_chr3_114893044_114893258,UCE_bejerano_nonexonic,intronic,chr3,114893044,114893258,DNasePeakNoPromoter42726,potential enhancer,114893013,114893213,170,forward,-0.587,0.0,False,0.4241,4.3772,0,False
+HepG2,UCE_uc.122_chr3_114893044_114893258,UCE_bejerano_nonexonic,intronic,chr3,114893044,114893258,DNasePeakNoPromoter42726,potential enhancer,114893013,114893213,170,reverse,0.303,1.0,False,0.4241,4.3772,0,False
+K562,UCE_uc.14_chr1_38029332_38029544,UCE_bejerano_nonexonic,intergenic,chr1,38029332,38029544,peak2565,potential enhancer,38029160,38029360,29,forward,-0.529,0.0,True,9.7667,5.4923,1,False
+K562,UCE_uc.14_chr1_38029332_38029544,UCE_bejerano_nonexonic,intergenic,chr1,38029332,38029544,peak2565,potential enhancer,38029160,38029360,29,reverse,-0.445,0.0,True,9.7667,5.4923,1,False
+K562,UCE_uc.329_chr11_32176446_32176752,UCE_bejerano_nonexonic,intronic,chr11,32176446,32176752,peak15254,potential enhancer,32176291,32176491,46,forward,0.699,1.0,False,0.4359,5.0489,0,True
+K562,UCE_uc.329_chr11_32176446_32176752,UCE_bejerano_nonexonic,intronic,chr11,32176446,32176752,peak15254,potential enhancer,32176291,32176491,46,reverse,-0.395,0.0,False,0.4359,5.0489,0,True
+K562,UCE_uc.430_chr18_37483687_37483899,UCE_bejerano_nonexonic,intronic,chr18,37483687,37483899,peak37180,potential enhancer,37483655,37483855,169,forward,-0.757,0.0,True,3.9307,5.1058,0,True
+K562,UCE_uc.430_chr18_37483687_37483899,UCE_bejerano_nonexonic,intronic,chr18,37483687,37483899,peak37180,potential enhancer,37483655,37483855,169,reverse,-0.435,0.0,True,3.9307,5.1058,0,True
+K562,UCE_uc.56_chr2_59720696_59720897,UCE_bejerano_nonexonic,intronic,chr2,59720696,59720897,BCL11A_837,intergenic (7 loci),59720698,59720898,200,forward,-0.924,0.0,False,0.4788,5.853,0,False
+K562,UCE_uc.56_chr2_59720696_59720897,UCE_bejerano_nonexonic,intronic,chr2,59720696,59720897,BCL11A_837,intergenic (7 loci),59720698,59720898,200,reverse,-0.4,0.0,False,0.4788,5.853,0,False
+K562,UCE_uc.64_chr2_62966956_62967200,UCE_bejerano_nonexonic,intronic,chr2,62966956,62967200,peak43230,potential enhancer,62967101,62967301,100,forward,-0.43,0.0,False,0.3004,5.3974,0,True
+K562,UCE_uc.64_chr2_62966956_62967200,UCE_bejerano_nonexonic,intronic,chr2,62966956,62967200,peak43230,potential enhancer,62967101,62967301,100,reverse,-0.512,0.0,False,0.3004,5.3974,0,True
+K562,UCE_uc.108_chr2_176075629_176076002,UCE_bejerano_nonexonic,intergenic,chr2,176075629,176076002,peak46377,potential enhancer,176075511,176075711,83,forward,-0.537,0.0,True,41.8767,7.5336,22,True
+K562,UCE_uc.108_chr2_176075629_176076002,UCE_bejerano_nonexonic,intergenic,chr2,176075629,176076002,peak46377,potential enhancer,176075511,176075711,83,reverse,0.212,1.0,True,41.8767,7.5336,22,True
+K562,CTRL_NEUT_006_chr2_145416585_145416862,neutral_clean_control,intergenic_rmsk0,chr2,145416585,145416862,peak45538,potential enhancer,145416737,145416937,126,forward,-0.952,0.0,True,5.3925,-0.423,0,False
+K562,CTRL_NEUT_006_chr2_145416585_145416862,neutral_clean_control,intergenic_rmsk0,chr2,145416585,145416862,peak45538,potential enhancer,145416737,145416937,126,reverse,0.226,1.0,True,5.3925,-0.423,0,False
+K562,UCE_uc.148_chr4_150572800_150573039,UCE_bejerano_nonexonic,intronic,chr4,150572800,150573039,peak62004,potential enhancer,150572667,150572867,68,forward,-0.665,0.0,False,0.2538,5.6337,0,False
+K562,UCE_uc.148_chr4_150572800_150573039,UCE_bejerano_nonexonic,intronic,chr4,150572800,150573039,peak62004,potential enhancer,150572667,150572867,68,reverse,-0.732,0.0,False,0.2538,5.6337,0,False
+K562,UCE_uc.148_chr4_150572800_150573039,UCE_bejerano_nonexonic,intronic,chr4,150572800,150573039,peak62005,potential enhancer,150572855,150573055,185,forward,-0.661,0.0,False,0.2538,5.6337,0,False
+K562,UCE_uc.148_chr4_150572800_150573039,UCE_bejerano_nonexonic,intronic,chr4,150572800,150573039,peak62005,potential enhancer,150572855,150573055,185,reverse,-0.768,0.0,False,0.2538,5.6337,0,False
+K562,UCE_uc.149_chr4_150573041_150573244,UCE_bejerano_nonexonic,intronic,chr4,150573041,150573244,peak62006,potential enhancer,150573123,150573323,122,reverse,-0.434,0.0,False,0.1538,5.1938,0,False
+K562,UCE_hg38_chr4_150572694_150573341,UCE_study2_anchor,UCE_holdout,chr4,150572694,150573341,peak62004,potential enhancer,150572667,150572867,174,forward,-0.665,0.0,False,-0.0551,5.0183,0,False
+K562,UCE_hg38_chr4_150572694_150573341,UCE_study2_anchor,UCE_holdout,chr4,150572694,150573341,peak62004,potential enhancer,150572667,150572867,174,reverse,-0.732,0.0,False,-0.0551,5.0183,0,False
+K562,UCE_hg38_chr4_150572694_150573341,UCE_study2_anchor,UCE_holdout,chr4,150572694,150573341,peak62005,potential enhancer,150572855,150573055,201,forward,-0.661,0.0,False,-0.0551,5.0183,0,False
+K562,UCE_hg38_chr4_150572694_150573341,UCE_study2_anchor,UCE_holdout,chr4,150572694,150573341,peak62005,potential enhancer,150572855,150573055,201,reverse,-0.768,0.0,False,-0.0551,5.0183,0,False
+K562,UCE_hg38_chr4_150572694_150573341,UCE_study2_anchor,UCE_holdout,chr4,150572694,150573341,peak62006,potential enhancer,150573123,150573323,201,reverse,-0.434,0.0,False,-0.0551,5.0183,0,False
+K562,UCE_uc.195_chr6_97215480_97215752,UCE_bejerano_nonexonic,intronic,chr6,97215480,97215752,peak70430,potential enhancer,97215442,97215642,163,forward,-0.671,0.0,False,-0.1507,5.372,0,False
+K562,UCE_uc.195_chr6_97215480_97215752,UCE_bejerano_nonexonic,intronic,chr6,97215480,97215752,peak70430,potential enhancer,97215442,97215642,163,reverse,-0.483,0.0,False,-0.1507,5.372,0,False
+K562,UCE_uc.207_chr7_21771875_21772104,UCE_bejerano_nonexonic,intronic,chr7,21771875,21772104,peak73531,potential enhancer,21772001,21772201,104,forward,-0.807,0.0,False,0.3671,5.0432,0,True
+K562,UCE_uc.207_chr7_21771875_21772104,UCE_bejerano_nonexonic,intronic,chr7,21771875,21772104,peak73531,potential enhancer,21772001,21772201,104,reverse,-0.529,0.0,False,0.3671,5.0432,0,True
+K562,UCE_uc.238_chr8_52254557_52254914,UCE_bejerano_nonexonic,intronic,chr8,52254557,52254914,peak79391,potential enhancer,52254489,52254689,133,forward,-0.368,0.0,True,5.7115,6.4892,3,True
+K562,UCE_uc.238_chr8_52254557_52254914,UCE_bejerano_nonexonic,intronic,chr8,52254557,52254914,peak79391,potential enhancer,52254489,52254689,133,reverse,-0.07,1.0,True,5.7115,6.4892,3,True
+Joint,UCE_uc.88_chr2_161238531_161238842,UCE_bejerano_nonexonic,intronic,chr2,161238531,161238842,WTC11_seq42675,"potential enhancer, WTC11",161238710,161238910,133,forward,0.117,,True,46.8555,6.2155,14,True
+Joint,UCE_uc.122_chr3_114893044_114893258,UCE_bejerano_nonexonic,intronic,chr3,114893044,114893258,HepG2_DNasePeakNoPromoter42726,"potential enhancer, HepG2",114893013,114893213,170,forward,-0.446,,False,0.4241,4.3772,0,False
+Joint,UCE_uc.195_chr6_97215480_97215752,UCE_bejerano_nonexonic,intronic,chr6,97215480,97215752,WTC11_seq66588,"potential enhancer, WTC11",97215399,97215599,120,forward,-0.911,,False,-0.1507,5.372,0,False
+Joint,UCE_uc.207_chr7_21771875_21772104,UCE_bejerano_nonexonic,intronic,chr7,21771875,21772104,WTC11_seq69216,"potential enhancer, WTC11",21772044,21772244,61,forward,-0.606,,False,0.3671,5.0432,0,True

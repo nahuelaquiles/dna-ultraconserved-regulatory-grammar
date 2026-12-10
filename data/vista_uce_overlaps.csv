@@ -1,0 +1,280 @@
+locus_id,category,subcategory,chrom,start_1based,end_1based,vista_tested,vista_positive,vista_negative_only,vista_n_tested,vista_n_pos,vista_n_neg,vista_ids,vista_n_tissues,vista_tissues
+UCE_uc.2_chr1_10672486_10672692,UCE_bejerano_nonexonic,intronic,chr1,10672486,10672692,True,True,False,1,1,0,hs289,1,Neural tube
+UCE_uc.4_chr1_10698192_10698550,UCE_bejerano_nonexonic,intronic,chr1,10698192,10698550,True,False,True,1,0,1,hs361,0,
+UCE_uc.5_chr1_10721294_10721507,UCE_bejerano_nonexonic,intronic,chr1,10721294,10721507,True,True,False,1,1,0,hs389,1,Heart
+UCE_uc.6_chr1_10735064_10735364,UCE_bejerano_nonexonic,intronic,chr1,10735064,10735364,True,True,False,2,2,0,mm1532;hs2094,2,Cranial nerve; Hindbrain
+UCE_uc.8_chr1_10791761_10791976,UCE_bejerano_nonexonic,intronic,chr1,10791761,10791976,True,True,False,2,1,1,hs408;hs2842,1,Forebrain
+UCE_uc.10_chr1_10905517_10905791,UCE_bejerano_nonexonic,intergenic,chr1,10905517,10905791,True,True,False,1,1,0,hs241,1,Cranial nerve
+UCE_uc.14_chr1_38029332_38029544,UCE_bejerano_nonexonic,intergenic,chr1,38029332,38029544,True,False,True,1,0,1,hs1105,0,
+UCE_uc.15_chr1_38095404_38095636,UCE_bejerano_nonexonic,intronic,chr1,38095404,38095636,True,True,False,1,1,0,hs238,1,Neural tube
+UCE_uc.17_chr1_38336479_38336715,UCE_bejerano_nonexonic,intronic,chr1,38336479,38336715,True,False,True,1,0,1,hs270,0,
+UCE_uc.18_chr1_44249989_44250226,UCE_bejerano_nonexonic,intronic,chr1,44249989,44250226,True,True,False,1,1,0,hs277,1,Midbrain
+UCE_uc.19_chr1_44524640_44524895,UCE_bejerano_nonexonic,intronic,chr1,44524640,44524895,True,True,False,2,1,1,hs280;hs2996,3,Branchial arch; Limb; Tail
+UCE_uc.21_chr1_48647314_48647548,UCE_bejerano_nonexonic,intronic,chr1,48647314,48647548,True,False,True,1,0,1,hs295,0,
+UCE_uc.22_chr1_50540559_50540866,UCE_bejerano_nonexonic,intronic,chr1,50540559,50540866,True,False,True,1,0,1,hs247,0,
+UCE_uc.23_chr1_50570105_50570333,UCE_bejerano_nonexonic,intronic,chr1,50570105,50570333,True,True,False,1,1,0,hs194,1,Midbrain
+UCE_uc.24_chr1_50633473_50633808,UCE_bejerano_nonexonic,intronic,chr1,50633473,50633808,True,False,True,1,0,1,hs197,0,
+UCE_uc.25_chr1_50700362_50700596,UCE_bejerano_nonexonic,intronic,chr1,50700362,50700596,True,True,False,1,1,0,hs200,3,Forebrain; Limb; Neural tube
+UCE_uc.26_chr1_62903975_62904186,UCE_bejerano_nonexonic,intronic,chr1,62903975,62904186,True,True,False,1,1,0,hs311,1,Neural tube
+UCE_uc.27_chr1_62904209_62904498,UCE_bejerano_nonexonic,intronic,chr1,62904209,62904498,True,True,False,1,1,0,hs311,1,Neural tube
+UCE_uc.29_chr1_87356700_87356918,UCE_bejerano_nonexonic,intronic,chr1,87356700,87356918,True,True,False,2,2,0,hs174;hs322,2,Forebrain; Limb
+UCE_uc.30_chr1_87563317_87563559,UCE_bejerano_nonexonic,intronic,chr1,87563317,87563559,True,False,True,1,0,1,hs323,0,
+UCE_uc.31_chr1_88462335_88462587,UCE_bejerano_nonexonic,intronic,chr1,88462335,88462587,True,True,False,1,1,0,hs327,3,Forebrain; Hindbrain; Neural tube
+UCE_uc.38_chr1_163970718_163970941,UCE_bejerano_nonexonic,intronic,chr1,163970718,163970941,True,False,True,1,0,1,hs201,0,
+UCE_uc.39_chr1_164054298_164054653,UCE_bejerano_nonexonic,intergenic,chr1,164054298,164054653,True,False,True,1,0,1,hs202,0,
+UCE_uc.40_chr1_164668725_164668971,UCE_bejerano_nonexonic,intronic,chr1,164668725,164668971,True,False,True,1,0,1,hs203,0,
+UCE_uc.41_chr1_213425424_213425639,UCE_bejerano_nonexonic,intronic,chr1,213425424,213425639,True,True,False,1,1,0,hs204,1,Forebrain
+UCE_uc.42_chr1_215715690_215715955,UCE_bejerano_nonexonic,intronic,chr1,215715690,215715955,True,False,True,1,0,1,hs366,0,
+UCE_uc.43_chr1_243732733_243732989,UCE_bejerano_nonexonic,intronic,chr1,243732733,243732989,True,False,True,1,0,1,hs214,0,
+UCE_uc.283_chr10_49396711_49396987,UCE_bejerano_nonexonic,intronic,chr10,49396711,49396987,True,False,True,1,0,1,hs318,0,
+UCE_uc.286_chr10_75379266_75379517,UCE_bejerano_nonexonic,intronic,chr10,75379266,75379517,True,False,True,1,0,1,hs319,0,
+UCE_uc.288_chr10_75967425_75967647,UCE_bejerano_nonexonic,intronic,chr10,75967425,75967647,True,True,False,2,1,1,hs320;hs2998,4,Eye; Hindbrain; Neural tube; Other
+UCE_uc.289_chr10_76230781_76231034,UCE_bejerano_nonexonic,intronic,chr10,76230781,76231034,True,False,True,1,0,1,hs321,0,
+UCE_uc.290_chr10_76282524_76282729,UCE_bejerano_nonexonic,intronic,chr10,76282524,76282729,True,False,True,1,0,1,hs1678,0,
+UCE_uc.291_chr10_76523866_76524096,UCE_bejerano_nonexonic,intronic,chr10,76523866,76524096,True,True,False,1,1,0,hs1434,2,Limb; Neural tube
+UCE_uc.293_chr10_100612912_100613154,UCE_bejerano_nonexonic,intronic,chr10,100612912,100613154,True,False,True,1,0,1,hs224,0,
+UCE_uc.294_chr10_100613860_100614303,UCE_bejerano_nonexonic,intronic,chr10,100613860,100614303,True,False,True,1,0,1,hs224,0,
+UCE_uc.295_chr10_100615343_100615551,UCE_bejerano_nonexonic,intronic,chr10,100615343,100615551,True,False,True,1,0,1,hs225,0,
+UCE_uc.296_chr10_100655349_100655809,UCE_bejerano_nonexonic,intronic,chr10,100655349,100655809,True,False,True,1,0,1,hs285,0,
+UCE_uc.297_chr10_100659463_100659826,UCE_bejerano_nonexonic,intronic,chr10,100659463,100659826,True,False,True,1,0,1,hs286,0,
+UCE_uc.298_chr10_100687901_100688259,UCE_bejerano_nonexonic,intergenic,chr10,100687901,100688259,True,False,True,1,0,1,hs228,0,
+UCE_uc.300_chr10_100787361_100787568,UCE_bejerano_nonexonic,intronic,chr10,100787361,100787568,True,True,False,1,1,0,hs229,1,Heart
+UCE_uc.302_chr10_101219423_101219763,UCE_bejerano_nonexonic,intergenic,chr10,101219423,101219763,True,False,True,1,0,1,hs324,0,
+UCE_uc.305_chr10_101451678_101451982,UCE_bejerano_nonexonic,intronic,chr10,101451678,101451982,True,True,False,1,1,0,hs2647,2,Forebrain; Hindbrain
+UCE_uc.306_chr10_101452282_101452505,UCE_bejerano_nonexonic,intronic,chr10,101452282,101452505,True,True,False,1,1,0,hs2647,2,Forebrain; Hindbrain
+UCE_uc.308_chr10_101486055_101486331,UCE_bejerano_nonexonic,intronic,chr10,101486055,101486331,True,False,True,1,0,1,hs897,0,
+UCE_uc.309_chr10_101507274_101507541,UCE_bejerano_nonexonic,intronic,chr10,101507274,101507541,True,True,False,1,1,0,hs326,1,Limb
+UCE_uc.310_chr10_112644464_112644692,UCE_bejerano_nonexonic,intronic,chr10,112644464,112644692,True,False,True,1,0,1,hs328,0,
+UCE_uc.311_chr10_118314890_118315108,UCE_bejerano_nonexonic,intronic,chr10,118314890,118315108,True,True,False,1,1,0,hs672,2,Forebrain; Midbrain
+UCE_uc.314_chr10_123092687_123092888,UCE_bejerano_nonexonic,intergenic,chr10,123092687,123092888,True,True,False,1,1,0,hs329,1,Limb
+UCE_uc.315_chr10_123093099_123093333,UCE_bejerano_nonexonic,intergenic,chr10,123093099,123093333,True,True,False,1,1,0,hs329,1,Limb
+UCE_uc.317_chr10_129648074_129648291,UCE_bejerano_nonexonic,intronic,chr10,129648074,129648291,True,False,True,1,0,1,hs331,0,
+UCE_uc.318_chr10_129893322_129893642,UCE_bejerano_nonexonic,intronic,chr10,129893322,129893642,True,True,False,1,1,0,hs232,2,Hindbrain; Midbrain
+UCE_uc.319_chr11_8283148_8283463,UCE_bejerano_nonexonic,intergenic,chr11,8283148,8283463,True,True,False,1,1,0,mm1788,8,Eye; Forebrain; Genital tubercle; Hindbrain; Limb; Midbrain; Neural tube; Nose
+UCE_uc.320_chr11_8296287_8296621,UCE_bejerano_nonexonic,intergenic,chr11,8296287,8296621,True,False,True,1,0,1,hs333,0,
+UCE_uc.322_chr11_16294805_16295027,UCE_bejerano_nonexonic,intronic,chr11,16294805,16295027,True,True,False,1,1,0,hs236,1,Melanocytes
+UCE_uc.326_chr11_31764132_31764446,UCE_bejerano_nonexonic,intronic,chr11,31764132,31764446,True,False,True,1,0,1,hs198,0,
+UCE_uc.327_chr11_31764736_31765003,UCE_bejerano_nonexonic,intronic,chr11,31764736,31765003,True,False,True,1,0,1,hs198,0,
+UCE_uc.329_chr11_32176446_32176752,UCE_bejerano_nonexonic,intronic,chr11,32176446,32176752,True,True,False,1,1,0,hs113,1,Dorsal root ganglion
+UCE_uc.332_chr11_116361973_116362309,UCE_bejerano_nonexonic,intronic,chr11,116361973,116362309,True,False,True,1,0,1,hs334,0,
+UCE_uc.334_chr11_131998051_131998272,UCE_bejerano_nonexonic,intronic,chr11,131998051,131998272,True,True,False,2,2,0,hs335;hs2837,3,Limb; Neural tube; Tail
+UCE_uc.335_chr12_16562480_16562693,UCE_bejerano_nonexonic,intronic,chr12,16562480,16562693,True,True,False,2,2,0,hs336;hs2838,1,Neural tube
+UCE_uc.336_chr12_24139072_24139322,UCE_bejerano_nonexonic,intronic,chr12,24139072,24139322,True,False,True,1,0,1,hs233,0,
+UCE_uc.337_chr12_41355377_41355594,UCE_bejerano_nonexonic,intronic,chr12,41355377,41355594,True,False,True,1,0,1,hs337,0,
+UCE_uc.347_chr13_71219856_71220064,UCE_bejerano_nonexonic,intergenic,chr13,71219856,71220064,True,False,True,2,0,2,hs136;hs431,0,
+UCE_uc.348_chr13_71489225_71489464,UCE_bejerano_nonexonic,intronic,chr13,71489225,71489464,True,False,True,1,0,1,hs339,0,
+UCE_uc.350_chr13_71681968_71682207,UCE_bejerano_nonexonic,intronic,chr13,71681968,71682207,True,False,True,2,0,2,hs182;hs340,0,
+UCE_uc.351_chr13_72094762_72095016,UCE_bejerano_nonexonic,intergenic,chr13,72094762,72095016,True,True,False,2,1,1,hs139;hs432,1,Eye
+UCE_uc.352_chr13_72120027_72120226,UCE_bejerano_nonexonic,intergenic,chr13,72120027,72120226,True,False,True,1,0,1,hs140,0,
+UCE_uc.353_chr13_72197415_72197737,UCE_bejerano_nonexonic,intergenic,chr13,72197415,72197737,True,True,False,1,1,0,hs131,1,Eye
+UCE_uc.354_chr13_78402694_78402928,UCE_bejerano_nonexonic,intronic,chr13,78402694,78402928,True,True,False,1,1,0,hs915,2,Limb; Midbrain
+UCE_uc.355_chr13_94966628_94966855,UCE_bejerano_nonexonic,intronic,chr13,94966628,94966855,True,True,False,2,2,0,hs341;hs189,3,Hindbrain; Midbrain; Neural tube
+UCE_uc.358_chr14_25908828_25909053,UCE_bejerano_nonexonic,intronic,chr14,25908828,25909053,True,True,False,1,1,0,hs428,2,Hindbrain; Neural tube
+UCE_uc.363_chr14_29392113_29392377,UCE_bejerano_nonexonic,intronic,chr14,29392113,29392377,True,True,False,1,1,0,hs342,1,Forebrain
+UCE_uc.364_chr14_30243553_30243759,UCE_bejerano_nonexonic,intronic,chr14,30243553,30243759,True,False,True,1,0,1,hs343,0,
+UCE_uc.365_chr14_30273156_30273433,UCE_bejerano_nonexonic,intronic,chr14,30273156,30273433,True,True,False,2,2,0,hs433;hs344,2,Forebrain; Hindbrain
+UCE_uc.368_chr14_33599370_33599597,UCE_bejerano_nonexonic,intronic,chr14,33599370,33599597,True,False,True,1,0,1,hs345,0,
+UCE_uc.369_chr14_33653411_33653623,UCE_bejerano_nonexonic,intronic,chr14,33653411,33653623,True,False,True,1,0,1,hs346,0,
+UCE_uc.370_chr14_33733365_33733757,UCE_bejerano_nonexonic,intronic,chr14,33733365,33733757,True,False,True,1,0,1,hs347,0,
+UCE_uc.371_chr14_35550983_35551278,UCE_bejerano_nonexonic,intronic,chr14,35550983,35551278,True,True,False,1,1,0,hs348,1,Forebrain
+UCE_uc.372_chr14_35573829_35574105,UCE_bejerano_nonexonic,intronic,chr14,35573829,35574105,True,False,True,1,0,1,hs349,0,
+UCE_uc.373_chr14_36112601_36112994,UCE_bejerano_nonexonic,intronic,chr14,36112601,36112994,True,False,True,1,0,1,hs350,0,
+UCE_uc.380_chr14_97296257_97296488,UCE_bejerano_nonexonic,intergenic,chr14,97296257,97296488,True,False,True,1,0,1,hs352,0,
+UCE_uc.381_chr14_97412953_97413190,UCE_bejerano_nonexonic,intronic,chr14,97412953,97413190,True,False,True,1,0,1,hs353,0,
+UCE_uc.382_chr15_35626711_35626910,UCE_bejerano_nonexonic,intronic,chr15,35626711,35626910,True,False,True,1,0,1,hs354,0,
+UCE_uc.383_chr15_36527726_36527994,UCE_bejerano_nonexonic,intronic,chr15,36527726,36527994,True,True,False,1,1,0,hs355,2,Hindbrain; Neural tube
+UCE_uc.384_chr15_36673192_36673457,UCE_bejerano_nonexonic,intronic,chr15,36673192,36673457,True,True,False,1,1,0,hs828,1,Hindbrain
+UCE_uc.386_chr15_37229808_37230010,UCE_bejerano_nonexonic,intergenic,chr15,37229808,37230010,True,False,True,1,0,1,hs356,0,
+UCE_uc.388_chr15_57133327_57133624,UCE_bejerano_nonexonic,intronic,chr15,57133327,57133624,True,True,False,1,1,0,hs357,3,Hindbrain; Midbrain; Neural tube
+UCE_uc.389_chr15_67373047_67373317,UCE_bejerano_nonexonic,intronic,chr15,67373047,67373317,True,True,False,1,1,0,hs358,1,Branchial arch
+UCE_uc.396_chr16_49060820_49061027,UCE_bejerano_nonexonic,intergenic,chr16,49060820,49061027,True,True,False,2,1,1,hs124;hs2828,1,Neural tube
+UCE_uc.397_chr16_49701937_49702247,UCE_bejerano_nonexonic,intronic,chr16,49701937,49702247,True,True,False,1,1,0,hs625,2,Forebrain; Hindbrain
+UCE_uc.399_chr16_50815080_50815293,UCE_bejerano_nonexonic,intergenic,chr16,50815080,50815293,True,False,True,1,0,1,hs85,0,
+UCE_uc.400_chr16_51637576_51637781,UCE_bejerano_nonexonic,intronic,chr16,51637576,51637781,True,True,False,2,1,1,hs71;hs2824,1,Forebrain
+UCE_uc.404_chr16_55189445_55189679,UCE_bejerano_nonexonic,intergenic,chr16,55189445,55189679,True,True,False,1,1,0,hs26,3,Eye; Midbrain; Neural tube
+UCE_uc.405_chr16_59541491_59541700,UCE_bejerano_nonexonic,intergenic,chr16,59541491,59541700,True,False,True,1,0,1,hs125,0,
+UCE_uc.410_chr17_36655773_36655991,UCE_bejerano_nonexonic,intergenic,chr17,36655773,36655991,True,True,False,1,1,0,hs362,1,Limb
+UCE_uc.411_chr17_36972320_36972548,UCE_bejerano_nonexonic,intronic,chr17,36972320,36972548,True,True,False,1,1,0,hs363,1,Hindbrain
+UCE_uc.412_chr17_36979187_36979454,UCE_bejerano_nonexonic,intronic,chr17,36979187,36979454,True,False,True,1,0,1,hs364,0,
+UCE_uc.421_chr18_25113191_25113535,UCE_bejerano_nonexonic,intronic,chr18,25113191,25113535,True,True,False,1,1,0,hs367,2,Limb; Midbrain
+UCE_uc.422_chr18_25168224_25168449,UCE_bejerano_nonexonic,intronic,chr18,25168224,25168449,True,False,True,1,0,1,hs962,0,
+UCE_uc.423_chr18_25176391_25176613,UCE_bejerano_nonexonic,intronic,chr18,25176391,25176613,True,False,True,1,0,1,hs368,0,
+UCE_uc.424_chr18_25187815_25188029,UCE_bejerano_nonexonic,intronic,chr18,25187815,25188029,True,False,True,1,0,1,hs740,0,
+UCE_uc.425_chr18_25285243_25285567,UCE_bejerano_nonexonic,intronic,chr18,25285243,25285567,True,True,False,1,1,0,hs369,3,Heart; Hindbrain; Midbrain
+UCE_uc.429_chr18_36900578_36900815,UCE_bejerano_nonexonic,intronic,chr18,36900578,36900815,True,False,True,1,0,1,hs370,0,
+UCE_uc.430_chr18_37483687_37483899,UCE_bejerano_nonexonic,intronic,chr18,37483687,37483899,True,True,False,2,2,0,hs371;hs2840,2,Hindbrain; Midbrain
+UCE_uc.431_chr18_37598637_37598866,UCE_bejerano_nonexonic,intronic,chr18,37598637,37598866,True,False,True,1,0,1,hs372,0,
+UCE_uc.432_chr18_37984968_37985178,UCE_bejerano_nonexonic,intronic,chr18,37984968,37985178,True,False,True,1,0,1,hs373,0,
+UCE_uc.433_chr18_38483668_38483873,UCE_bejerano_nonexonic,intronic,chr18,38483668,38483873,True,False,True,1,0,1,hs374,0,
+UCE_uc.434_chr18_47244417_47244665,UCE_bejerano_nonexonic,intronic,chr18,47244417,47244665,True,False,True,1,0,1,hs375,0,
+UCE_uc.435_chr18_55422700_55422926,UCE_bejerano_nonexonic,intronic,chr18,55422700,55422926,True,True,False,1,1,0,hs376,3,Hindbrain; Midbrain; Neural tube
+UCE_uc.437_chr18_74645702_74645916,UCE_bejerano_nonexonic,intronic,chr18,74645702,74645916,True,True,False,1,1,0,hs378,1,Limb
+UCE_uc.438_chr18_74645918_74646158,UCE_bejerano_nonexonic,intronic,chr18,74645918,74646158,True,True,False,1,1,0,hs378,1,Limb
+UCE_uc.439_chr18_74651075_74651337,UCE_bejerano_nonexonic,intronic,chr18,74651075,74651337,True,False,True,1,0,1,hs379,0,
+UCE_uc.440_chr18_74651409_74651737,UCE_bejerano_nonexonic,intronic,chr18,74651409,74651737,True,False,True,1,0,1,hs379,0,
+UCE_uc.441_chr18_74856636_74856883,UCE_bejerano_nonexonic,intronic,chr18,74856636,74856883,True,True,False,1,1,0,hs824,1,Limb
+UCE_uc.444_chr19_30003872_30004259,UCE_bejerano_nonexonic,intronic,chr19,30003872,30004259,True,True,False,1,1,0,hs381,1,Eye
+UCE_uc.445_chr19_30075528_30075837,UCE_bejerano_nonexonic,intergenic,chr19,30075528,30075837,True,True,False,1,1,0,hs382,2,Dorsal root ganglion; Neural tube
+UCE_uc.446_chr19_30256947_30257218,UCE_bejerano_nonexonic,intronic,chr19,30256947,30257218,True,True,False,1,1,0,hs858,2,Branchial arch; Limb
+UCE_uc.447_chr19_30276874_30277146,UCE_bejerano_nonexonic,intronic,chr19,30276874,30277146,True,True,False,1,1,0,hs383,1,Heart
+UCE_uc.448_chr19_30350623_30350854,UCE_bejerano_nonexonic,intronic,chr19,30350623,30350854,True,True,False,1,1,0,hs430,1,Midbrain
+UCE_uc.449_chr19_30512634_30512923,UCE_bejerano_nonexonic,intronic,chr19,30512634,30512923,True,True,False,1,1,0,hs384,1,Trigeminal V
+UCE_uc.450_chr19_31096720_31096930,UCE_bejerano_nonexonic,intergenic,chr19,31096720,31096930,True,True,False,1,1,0,hs385,2,Dorsal root ganglion; Neural tube
+UCE_uc.451_chr19_31315714_31315938,UCE_bejerano_nonexonic,intronic,chr19,31315714,31315938,True,False,True,1,0,1,hs386,0,
+UCE_uc.47_chr2_7634520_7634746,UCE_bejerano_nonexonic,intronic,chr2,7634520,7634746,True,True,False,2,2,0,hs388;hs2841,2,Forebrain; Limb
+UCE_uc.51_chr2_57745424_57745630,UCE_bejerano_nonexonic,intronic,chr2,57745424,57745630,True,False,True,1,0,1,hs390,0,
+UCE_uc.52_chr2_58881051_58881324,UCE_bejerano_nonexonic,intronic,chr2,58881051,58881324,True,False,True,1,0,1,hs391,0,
+UCE_uc.53_chr2_58906176_58906407,UCE_bejerano_nonexonic,intronic,chr2,58906176,58906407,True,False,True,1,0,1,hs392,0,
+UCE_uc.54_chr2_58972268_58972476,UCE_bejerano_nonexonic,intronic,chr2,58972268,58972476,True,True,False,1,1,0,hs393,1,Eye
+UCE_uc.55_chr2_59519443_59519682,UCE_bejerano_nonexonic,intronic,chr2,59519443,59519682,True,True,False,1,1,0,hs394,1,Midbrain
+UCE_uc.56_chr2_59720696_59720897,UCE_bejerano_nonexonic,intronic,chr2,59720696,59720897,True,False,True,1,0,1,hs395,0,
+UCE_uc.57_chr2_59912105_59912350,UCE_bejerano_nonexonic,intronic,chr2,59912105,59912350,True,False,True,1,0,1,hs396,0,
+UCE_uc.59_chr2_60071248_60071467,UCE_bejerano_nonexonic,intronic,chr2,60071248,60071467,True,False,True,1,0,1,hs397,0,
+UCE_uc.60_chr2_60214425_60214641,UCE_bejerano_nonexonic,intergenic,chr2,60214425,60214641,True,True,False,1,1,0,hs399,1,Forebrain
+UCE_uc.64_chr2_62966956_62967200,UCE_bejerano_nonexonic,intronic,chr2,62966956,62967200,True,True,False,1,1,0,hs690,1,Midbrain
+UCE_uc.65_chr2_66071457_66071668,UCE_bejerano_nonexonic,intronic,chr2,66071457,66071668,True,True,False,2,1,1,hs205;hs2830,1,Genital tubercle
+UCE_uc.66_chr2_72947874_72948120,UCE_bejerano_nonexonic,intronic,chr2,72947874,72948120,True,False,True,1,0,1,hs400,0,
+UCE_uc.67_chr2_104120268_104120484,UCE_bejerano_nonexonic,intergenic,chr2,104120268,104120484,True,True,False,1,1,0,hs401,1,Hindbrain
+UCE_uc.68_chr2_143157153_143157407,UCE_bejerano_nonexonic,intronic,chr2,143157153,143157407,True,False,True,1,0,1,hs402,0,
+UCE_uc.69_chr2_143354541_143354841,UCE_bejerano_nonexonic,intronic,chr2,143354541,143354841,True,False,True,1,0,1,hs403,0,
+UCE_uc.71_chr2_143955289_143955536,UCE_bejerano_nonexonic,intronic,chr2,143955289,143955536,True,False,True,1,0,1,hs404,0,
+UCE_uc.80_chr2_144443285_144443578,UCE_bejerano_nonexonic,intronic,chr2,144443285,144443578,True,False,True,1,0,1,hs409,0,
+UCE_uc.81_chr2_146376497_146376707,UCE_bejerano_nonexonic,intronic,chr2,146376497,146376707,True,False,True,1,0,1,hs410,0,
+UCE_uc.82_chr2_155870587_155870796,UCE_bejerano_nonexonic,intronic,chr2,155870587,155870796,True,True,False,1,1,0,hs411,1,Forebrain
+UCE_uc.83_chr2_156135115_156135410,UCE_bejerano_nonexonic,intronic,chr2,156135115,156135410,True,False,True,1,0,1,hs412,0,
+UCE_uc.87_chr2_157043757_157044046,UCE_bejerano_nonexonic,intronic,chr2,157043757,157044046,True,True,False,1,1,0,hs415,1,Limb
+UCE_uc.88_chr2_161238531_161238842,UCE_bejerano_nonexonic,intronic,chr2,161238531,161238842,True,True,False,2,2,0,hs416;hs2843,1,Forebrain
+UCE_uc.92_chr2_163594169_163594477,UCE_bejerano_nonexonic,intronic,chr2,163594169,163594477,True,True,False,1,1,0,hs170,1,Forebrain
+UCE_uc.93_chr2_163805397_163805659,UCE_bejerano_nonexonic,intronic,chr2,163805397,163805659,True,False,True,1,0,1,hs420,0,
+UCE_uc.94_chr2_163987660_163987859,UCE_bejerano_nonexonic,intronic,chr2,163987660,163987859,True,True,False,1,1,0,hs421,2,Dorsal root ganglion; Neural tube
+UCE_uc.96_chr2_171964152_171964412,UCE_bejerano_nonexonic,intronic,chr2,171964152,171964412,True,True,False,2,2,0,mm55;hs646,2,Forebrain; Midbrain
+UCE_uc.100_chr2_173250052_173250258,UCE_bejerano_nonexonic,intronic,chr2,173250052,173250258,True,True,False,1,1,0,hs242,3,Forebrain; Midbrain; Neural tube
+UCE_uc.104_chr2_174122206_174122421,UCE_bejerano_nonexonic,intronic,chr2,174122206,174122421,True,True,False,2,1,1,hs243;hs2994,2,Limb; Tail
+UCE_uc.105_chr2_174125059_174125281,UCE_bejerano_nonexonic,intronic,chr2,174125059,174125281,True,True,False,1,1,0,hs244,4,Forebrain; Midbrain; Neural tube; Other
+UCE_uc.106_chr2_174160695_174160900,UCE_bejerano_nonexonic,intronic,chr2,174160695,174160900,True,True,False,1,1,0,mm1224,2,Forebrain; Limb
+UCE_uc.107_chr2_174342880_174343116,UCE_bejerano_nonexonic,intergenic,chr2,174342880,174343116,True,False,True,1,0,1,hs245,0,
+UCE_uc.108_chr2_176075629_176076002,UCE_bejerano_nonexonic,intergenic,chr2,176075629,176076002,True,True,False,1,1,0,hs246,3,Forebrain; Hindbrain; Neural tube
+UCE_uc.109_chr2_176638610_176638833,UCE_bejerano_nonexonic,intronic,chr2,176638610,176638833,True,True,False,1,1,0,hs248,1,Nose
+UCE_uc.112_chr3_18128072_18128417,UCE_bejerano_nonexonic,intronic,chr3,18128072,18128417,True,True,False,1,1,0,hs250,1,Heart
+UCE_uc.114_chr3_18802958_18803251,UCE_bejerano_nonexonic,intronic,chr3,18802958,18803251,True,False,True,1,0,1,hs251,0,
+UCE_uc.115_chr3_18992666_18992884,UCE_bejerano_nonexonic,intronic,chr3,18992666,18992884,True,False,True,1,0,1,hs252,0,
+UCE_uc.117_chr3_70822689_70822939,UCE_bejerano_nonexonic,intergenic,chr3,70822689,70822939,True,False,True,1,0,1,hs207,0,
+UCE_uc.118_chr3_70822941_70823159,UCE_bejerano_nonexonic,intergenic,chr3,70822941,70823159,True,False,True,1,0,1,hs207,0,
+UCE_uc.120_chr3_114716192_114716461,UCE_bejerano_nonexonic,intronic,chr3,114716192,114716461,True,True,False,1,1,0,hs253,1,Somite
+UCE_uc.121_chr3_114856627_114856919,UCE_bejerano_nonexonic,intronic,chr3,114856627,114856919,True,False,True,1,0,1,hs254,0,
+UCE_uc.122_chr3_114893044_114893258,UCE_bejerano_nonexonic,intronic,chr3,114893044,114893258,True,False,True,1,0,1,hs255,0,
+UCE_uc.123_chr3_137264702_137265193,UCE_bejerano_nonexonic,intergenic,chr3,137264702,137265193,True,True,False,1,1,0,hs208,1,Limb
+UCE_uc.124_chr3_137329602_137329888,UCE_bejerano_nonexonic,intronic,chr3,137329602,137329888,True,True,False,2,1,1,hs209;hs2831,1,Midbrain
+UCE_uc.125_chr3_137349475_137349739,UCE_bejerano_nonexonic,intergenic,chr3,137349475,137349739,True,True,False,1,1,0,hs210,1,Hindbrain
+UCE_uc.126_chr3_137406806_137407076,UCE_bejerano_nonexonic,intergenic,chr3,137406806,137407076,True,False,True,1,0,1,hs211,0,
+UCE_uc.127_chr3_147312921_147313192,UCE_bejerano_nonexonic,intronic,chr3,147312921,147313192,True,False,True,1,0,1,hs212,0,
+UCE_uc.128_chr3_147331851_147332149,UCE_bejerano_nonexonic,intronic,chr3,147331851,147332149,True,True,False,1,1,0,hs213,1,Limb
+UCE_uc.130_chr3_158058785_158059008,UCE_bejerano_nonexonic,intronic,chr3,158058785,158059008,True,True,False,1,1,0,hs1251,3,Hindbrain; Midbrain; Neural tube
+UCE_uc.131_chr3_158272251_158272457,UCE_bejerano_nonexonic,intronic,chr3,158272251,158272457,True,False,True,1,0,1,hs256,0,
+UCE_uc.132_chr3_158308370_158308577,UCE_bejerano_nonexonic,intronic,chr3,158308370,158308577,True,False,True,1,0,1,hs257,0,
+UCE_uc.133_chr3_158308689_158308965,UCE_bejerano_nonexonic,intronic,chr3,158308689,158308965,True,False,True,1,0,1,hs257,0,
+UCE_uc.134_chr3_158528115_158528325,UCE_bejerano_nonexonic,intronic,chr3,158528115,158528325,True,False,True,1,0,1,hs784,0,
+UCE_uc.137_chr3_180719069_180719453,UCE_bejerano_nonexonic,intronic,chr3,180719069,180719453,True,True,False,1,1,0,hs258,2,Eye; Limb
+UCE_uc.139_chr4_4521713_4522050,UCE_bejerano_nonexonic,intronic,chr4,4521713,4522050,True,True,False,2,2,0,hs746;hs2851,4,Branchial arch; Eye; Facial mesenchyme; Nose
+UCE_uc.140_chr4_13008246_13008468,UCE_bejerano_nonexonic,intergenic,chr4,13008246,13008468,True,True,False,1,1,0,hs259,1,Limb
+UCE_uc.145_chr4_104425156_104425403,UCE_bejerano_nonexonic,intergenic,chr4,104425156,104425403,True,True,False,2,2,0,hs260;hs2792,3,Hindbrain; Midbrain; Neural tube
+UCE_uc.146_chr4_110995320_110995533,UCE_bejerano_nonexonic,intronic,chr4,110995320,110995533,True,False,True,1,0,1,hs424,0,
+UCE_uc.148_chr4_150572800_150573039,UCE_bejerano_nonexonic,intronic,chr4,150572800,150573039,True,False,True,1,0,1,hs657,0,
+UCE_uc.149_chr4_150573041_150573244,UCE_bejerano_nonexonic,intronic,chr4,150573041,150573244,True,False,True,1,0,1,hs657,0,
+UCE_uc.150_chr5_3512507_3512768,UCE_bejerano_nonexonic,intronic,chr5,3512507,3512768,True,True,False,2,1,1,hs261;hs2995,3,Hindbrain; Midbrain; Other
+UCE_uc.152_chr5_51039804_51040004,UCE_bejerano_nonexonic,intronic,chr5,51039804,51040004,True,True,False,1,1,0,hs215,5,Cranial nerve; Dorsal root ganglion; Hindbrain; Midbrain; Trigeminal V
+UCE_uc.156_chr5_77639594_77639806,UCE_bejerano_nonexonic,intergenic,chr5,77639594,77639806,True,False,True,1,0,1,hs695,0,
+UCE_uc.157_chr5_77645336_77645542,UCE_bejerano_nonexonic,intergenic,chr5,77645336,77645542,True,True,False,1,1,0,hs262,1,Forebrain
+UCE_uc.158_chr5_77844429_77844652,UCE_bejerano_nonexonic,intronic,chr5,77844429,77844652,True,False,True,1,0,1,hs263,0,
+UCE_uc.159_chr5_77852108_77852579,UCE_bejerano_nonexonic,intronic,chr5,77852108,77852579,True,False,True,1,0,1,hs264,0,
+UCE_uc.160_chr5_77973020_77973341,UCE_bejerano_nonexonic,intergenic,chr5,77973020,77973341,True,False,True,1,0,1,hs265,0,
+UCE_uc.163_chr5_87872806_87873181,UCE_bejerano_nonexonic,intronic,chr5,87872806,87873181,True,True,False,1,1,0,hs266,1,Forebrain
+UCE_uc.164_chr5_87944588_87944790,UCE_bejerano_nonexonic,intronic,chr5,87944588,87944790,True,True,False,1,1,0,hs267,4,Forebrain; Hindbrain; Midbrain; Neural tube
+UCE_uc.165_chr5_88397116_88397339,UCE_bejerano_nonexonic,intronic,chr5,88397116,88397339,True,True,False,2,2,0,mm1660;hs268,5,Cranial nerve; Forebrain; Hindbrain; Midbrain; Neural tube
+UCE_uc.168_chr5_91632976_91633195,UCE_bejerano_nonexonic,intronic,chr5,91632976,91633195,True,True,False,1,1,0,hs269,3,Forebrain; Hindbrain; Midbrain
+UCE_uc.170_chr5_93891964_93892273,UCE_bejerano_nonexonic,intronic,chr5,93891964,93892273,True,True,False,1,1,0,hs271,2,Forebrain; Midbrain
+UCE_uc.171_chr5_94240142_94240349,UCE_bejerano_nonexonic,intronic,chr5,94240142,94240349,True,False,True,1,0,1,hs272,0,
+UCE_uc.172_chr5_94315014_94315231,UCE_bejerano_nonexonic,intronic,chr5,94315014,94315231,True,False,True,1,0,1,hs273,0,
+UCE_uc.175_chr5_158914830_158915079,UCE_bejerano_nonexonic,intronic,chr5,158914830,158915079,True,True,False,1,1,0,hs230,1,Neural tube
+UCE_uc.176_chr5_167905690_167905935,UCE_bejerano_nonexonic,intronic,chr5,167905690,167905935,True,False,True,1,0,1,hs274,0,
+UCE_uc.177_chr5_170990625_170990881,UCE_bejerano_nonexonic,intronic,chr5,170990625,170990881,True,False,True,1,0,1,hs275,0,
+UCE_uc.178_chr5_170990994_170991242,UCE_bejerano_nonexonic,intronic,chr5,170990994,170991242,True,False,True,1,0,1,hs275,0,
+UCE_uc.179_chr5_171201208_171201426,UCE_bejerano_nonexonic,intronic,chr5,171201208,171201426,True,True,False,1,1,0,hs278,2,Hindbrain; Melanocytes
+UCE_uc.180_chr5_171201485_171201709,UCE_bejerano_nonexonic,intronic,chr5,171201485,171201709,True,True,False,1,1,0,hs278,2,Hindbrain; Melanocytes
+UCE_uc.181_chr5_171202475_171202752,UCE_bejerano_nonexonic,intronic,chr5,171202475,171202752,True,True,False,1,1,0,hs278,2,Hindbrain; Melanocytes
+UCE_uc.187_chr6_10394444_10394655,UCE_bejerano_nonexonic,intronic,chr6,10394444,10394655,True,False,True,1,0,1,hs279,0,
+UCE_uc.190_chr6_41555702_41555901,UCE_bejerano_nonexonic,intronic,chr6,41555702,41555901,True,True,False,2,2,0,hs281;hs2834,2,Forebrain; Midbrain
+UCE_uc.191_chr6_51109081_51109288,UCE_bejerano_nonexonic,intergenic,chr6,51109081,51109288,True,False,True,1,0,1,hs216,0,
+UCE_uc.192_chr6_51284199_51284442,UCE_bejerano_nonexonic,intergenic,chr6,51284199,51284442,True,True,False,1,1,0,hs217,2,Hindbrain; Midbrain
+UCE_uc.196_chr6_97668664_97668884,UCE_bejerano_nonexonic,intronic,chr6,97668664,97668884,True,True,False,1,1,0,hs282,4,Cranial nerve; Heart; Hindbrain; Midbrain
+UCE_uc.197_chr6_97914923_97915146,UCE_bejerano_nonexonic,intronic,chr6,97914923,97915146,True,False,True,1,0,1,hs283,0,
+UCE_uc.198_chr6_98272013_98272319,UCE_bejerano_nonexonic,intronic,chr6,98272013,98272319,True,True,False,1,1,0,hs284,1,Neural tube
+UCE_uc.199_chr6_98365979_98366234,UCE_bejerano_nonexonic,intronic,chr6,98365979,98366234,True,False,True,1,0,1,hs288,0,
+UCE_uc.200_chr6_98547657_98547910,UCE_bejerano_nonexonic,intergenic,chr6,98547657,98547910,True,False,True,1,0,1,hs290,0,
+UCE_uc.202_chr6_100526107_100526336,UCE_bejerano_nonexonic,intronic,chr6,100526107,100526336,True,False,True,1,0,1,hs292,0,
+UCE_uc.204_chr7_1226268_1226469,UCE_bejerano_nonexonic,intergenic,chr7,1226268,1226469,True,True,False,1,1,0,hs293,5,Branchial arch; Forebrain; Hindbrain; Midbrain; Neural tube
+UCE_uc.205_chr7_20790170_20790421,UCE_bejerano_nonexonic,intronic,chr7,20790170,20790421,True,False,True,1,0,1,hs239,0,
+UCE_uc.207_chr7_21771875_21772104,UCE_bejerano_nonexonic,intronic,chr7,21771875,21772104,True,True,False,1,1,0,hs294,1,Neural tube
+UCE_uc.211_chr7_26689853_26690143,UCE_bejerano_nonexonic,intronic,chr7,26689853,26690143,True,True,False,1,1,0,hs296,1,Hindbrain
+UCE_uc.214_chr7_31362784_31363026,UCE_bejerano_nonexonic,intergenic,chr7,31362784,31363026,True,True,False,2,1,1,hs297;hs2835,1,Melanocytes
+UCE_uc.215_chr7_42152986_42153247,UCE_bejerano_nonexonic,intronic,chr7,42152986,42153247,True,True,False,2,2,0,mm2019;hs111,4,Forebrain; Hindbrain; Midbrain; Neural tube
+UCE_uc.219_chr7_70515794_70516003,UCE_bejerano_nonexonic,intronic,chr7,70515794,70516003,True,False,True,1,0,1,hs833,0,
+UCE_uc.222_chr7_114417116_114417316,UCE_bejerano_nonexonic,intronic,chr7,114417116,114417316,True,True,False,1,1,0,hs218,1,Forebrain
+UCE_uc.223_chr7_114418130_114418397,UCE_bejerano_nonexonic,intronic,chr7,114418130,114418397,True,True,False,1,1,0,hs218,1,Forebrain
+UCE_uc.224_chr7_114422964_114423258,UCE_bejerano_nonexonic,intronic,chr7,114422964,114423258,True,False,True,1,0,1,hs219,0,
+UCE_uc.225_chr7_114432800_114433000,UCE_bejerano_nonexonic,intronic,chr7,114432800,114433000,True,False,True,1,0,1,hs220,0,
+UCE_uc.226_chr7_114569263_114569467,UCE_bejerano_nonexonic,intronic,chr7,114569263,114569467,True,False,True,1,0,1,hs221,0,
+UCE_uc.227_chr7_114655261_114655491,UCE_bejerano_nonexonic,intronic,chr7,114655261,114655491,True,True,False,1,1,0,hs222,1,Heart
+UCE_uc.228_chr7_115476643_115476907,UCE_bejerano_nonexonic,intergenic,chr7,115476643,115476907,True,False,True,1,0,1,hs299,0,
+UCE_uc.229_chr7_115494591_115494886,UCE_bejerano_nonexonic,intergenic,chr7,115494591,115494886,True,False,True,1,0,1,hs300,0,
+UCE_uc.231_chr7_115942063_115942286,UCE_bejerano_nonexonic,intronic,chr7,115942063,115942286,True,False,True,1,0,1,hs301,0,
+UCE_uc.234_chr7_157019691_157019962,UCE_bejerano_nonexonic,intronic,chr7,157019691,157019962,True,True,False,1,1,0,hs2771,3,Dorsal root ganglion; Hindbrain; Neural tube
+UCE_uc.235_chr8_25918405_25918631,UCE_bejerano_nonexonic,intronic,chr8,25918405,25918631,True,False,True,1,0,1,hs231,0,
+UCE_uc.236_chr8_37392951_37393217,UCE_bejerano_nonexonic,intergenic,chr8,37392951,37393217,True,True,False,1,1,0,hs302,1,Limb
+UCE_uc.238_chr8_52254557_52254914,UCE_bejerano_nonexonic,intronic,chr8,52254557,52254914,True,True,False,1,1,0,hs698,6,Dorsal root ganglion; Forebrain; Hindbrain; Midbrain; Neural tube; Trigeminal V
+UCE_uc.239_chr8_59029814_59030113,UCE_bejerano_nonexonic,intronic,chr8,59029814,59030113,True,True,False,1,1,0,hs1326,1,Forebrain
+UCE_uc.241_chr8_64584573_64584774,UCE_bejerano_nonexonic,intergenic,chr8,64584573,64584774,True,False,True,1,0,1,hs223,0,
+UCE_uc.242_chr8_65237062_65237326,UCE_bejerano_nonexonic,intergenic,chr8,65237062,65237326,True,False,True,1,0,1,hs303,0,
+UCE_uc.243_chr8_76778726_76778941,UCE_bejerano_nonexonic,intronic,chr8,76778726,76778941,True,True,False,1,1,0,hs774,1,Limb
+UCE_uc.244_chr8_104950121_104950441,UCE_bejerano_nonexonic,intronic,chr8,104950121,104950441,True,False,True,1,0,1,hs425,0,
+UCE_uc.245_chr8_105321604_105321942,UCE_bejerano_nonexonic,intronic,chr8,105321604,105321942,True,True,False,1,1,0,hs195,1,Midbrain
+UCE_uc.247_chr9_969154_969514,UCE_bejerano_nonexonic,intergenic,chr9,969154,969514,True,False,True,1,0,1,hs196,0,
+UCE_uc.248_chr9_974189_974410,UCE_bejerano_nonexonic,intergenic,chr9,974189,974410,True,True,False,1,1,0,hs112,1,Forebrain
+UCE_uc.249_chr9_8095728_8095987,UCE_bejerano_nonexonic,intergenic,chr9,8095728,8095987,True,True,False,1,1,0,hs304,2,Forebrain; Midbrain
+UCE_uc.251_chr9_15874311_15874523,UCE_bejerano_nonexonic,intronic,chr9,15874311,15874523,True,False,True,1,0,1,hs306,0,
+UCE_uc.252_chr9_16710755_16710985,UCE_bejerano_nonexonic,intronic,chr9,16710755,16710985,True,True,False,1,1,0,hs307,1,Hindbrain
+UCE_uc.253_chr9_17332214_17332435,UCE_bejerano_nonexonic,intronic,chr9,17332214,17332435,True,False,True,1,0,1,hs308,0,
+UCE_uc.254_chr9_23496727_23497005,UCE_bejerano_nonexonic,intergenic,chr9,23496727,23497005,True,True,False,1,1,0,hs309,1,Cranial nerve
+UCE_uc.257_chr9_37215207_37215470,UCE_bejerano_nonexonic,intronic,chr9,37215207,37215470,True,False,True,1,0,1,hs310,0,
+UCE_uc.260_chr9_78857508_78857738,UCE_bejerano_nonexonic,intergenic,chr9,78857508,78857738,True,True,False,1,1,0,hs312,4,Forebrain; Hindbrain; Limb; Midbrain
+UCE_uc.261_chr9_79256659_79256969,UCE_bejerano_nonexonic,intergenic,chr9,79256659,79256969,True,True,False,1,1,0,hs313,2,Forebrain; Limb
+UCE_uc.262_chr9_81112807_81113061,UCE_bejerano_nonexonic,intergenic,chr9,81112807,81113061,True,True,False,1,1,0,hs240,1,Forebrain
+UCE_uc.269_chr9_123775658_123775874,UCE_bejerano_nonexonic,intronic,chr9,123775658,123775874,True,True,False,2,1,1,hs314;hs2997,1,Midbrain
+UCE_uc.273_chr9_125755319_125755639,UCE_bejerano_nonexonic,intronic,chr9,125755319,125755639,True,True,False,1,1,0,hs1030,2,Hindbrain; Midbrain
+UCE_uc.274_chr9_125759592_125759918,UCE_bejerano_nonexonic,intronic,chr9,125759592,125759918,True,True,False,1,1,0,hs818,1,Forebrain
+UCE_uc.275_chr9_125821837_125822091,UCE_bejerano_nonexonic,intronic,chr9,125821837,125822091,True,False,True,1,0,1,hs316,0,
+UCE_uc.277_chr9_125845431_125845706,UCE_bejerano_nonexonic,intronic,chr9,125845431,125845706,True,False,True,1,0,1,hs1099,0,
+UCE_uc.278_chr9_125883886_125884122,UCE_bejerano_nonexonic,intronic,chr9,125883886,125884122,True,True,False,1,1,0,hs1017,1,Forebrain
+UCE_uc.279_chr9_125910280_125910615,UCE_bejerano_nonexonic,intronic,chr9,125910280,125910615,True,False,True,1,0,1,hs317,0,
+UCE_uc.460_chrX_24805394_24805668,UCE_bejerano_nonexonic,intronic,chrX,24805394,24805668,True,False,True,1,0,1,hs116,0,
+UCE_uc.461_chrX_24846680_24847076,UCE_bejerano_nonexonic,intronic,chrX,24846680,24847076,True,False,True,1,0,1,hs117,0,
+UCE_uc.462_chrX_24876709_24877487,UCE_bejerano_nonexonic,intronic,chrX,24876709,24877487,True,True,False,1,1,0,hs118,1,Midbrain
+UCE_uc.463_chrX_24897765_24898039,UCE_bejerano_nonexonic,intronic,chrX,24897765,24898039,True,True,False,1,1,0,hs119,1,Forebrain
+UCE_uc.464_chrX_24898041_24898810,UCE_bejerano_nonexonic,intronic,chrX,24898041,24898810,True,True,False,1,1,0,hs119,1,Forebrain
+UCE_uc.465_chrX_24899364_24899673,UCE_bejerano_nonexonic,intronic,chrX,24899364,24899673,True,True,False,1,1,0,hs119,1,Forebrain
+UCE_uc.466_chrX_24928341_24928689,UCE_bejerano_nonexonic,intronic,chrX,24928341,24928689,True,False,True,1,0,1,hs120,0,
+UCE_uc.467_chrX_24990237_24990967,UCE_bejerano_nonexonic,intronic,chrX,24990237,24990967,True,True,False,2,2,0,mm2322;hs121,1,Forebrain
+UCE_uc.468_chrX_24999446_24999934,UCE_bejerano_nonexonic,intronic,chrX,24999446,24999934,True,True,False,2,2,0,hs122;mm2321,1,Forebrain
+UCE_uc.469_chrX_24999936_25000157,UCE_bejerano_nonexonic,intronic,chrX,24999936,25000157,True,True,False,2,2,0,hs122;mm2321,1,Forebrain
+UCE_uc.470_chrX_25383099_25383439,UCE_bejerano_nonexonic,intronic,chrX,25383099,25383439,True,True,False,1,1,0,hs123,1,Forebrain
+UCE_uc.476_chrX_82534150_82534387,UCE_bejerano_nonexonic,intergenic,chrX,82534150,82534387,True,True,False,1,1,0,hs426,2,Forebrain; Hindbrain
+UCE_uc.482_chrX_140088329_140088623,UCE_bejerano_nonexonic,intronic,chrX,140088329,140088623,True,True,False,1,1,0,hs427,2,Forebrain; Hindbrain
+UCE_hg38_chr2_175889441_175890522,UCE_study2_anchor,UCE_discovery,chr2,175889441,175890522,True,False,True,1,0,1,hs616,0,
+UCE_hg38_chr10_101451542_101452510,UCE_study2_anchor,UCE_discovery,chr10,101451542,101452510,True,True,False,1,1,0,hs2647,2,Forebrain; Hindbrain
+UCE_hg38_chr14_37257169_37258165,UCE_study2_anchor,UCE_discovery,chr14,37257169,37258165,True,True,False,1,1,0,hs593,1,Midbrain
+UCE_hg38_chr16_55189380_55190098,UCE_study2_anchor,UCE_discovery,chr16,55189380,55190098,True,True,False,1,1,0,hs26,3,Eye; Midbrain; Neural tube
+UCE_hg38_chr4_150572694_150573341,UCE_study2_anchor,UCE_holdout,chr4,150572694,150573341,True,False,True,1,0,1,hs657,0,
+UCE_hg38_chr5_77725542_77726351,UCE_study2_anchor,UCE_holdout,chr5,77725542,77726351,True,False,True,1,0,1,hs172,0,
+UCE_hg38_chr6_98044035_98044953,UCE_study2_anchor,UCE_holdout,chr6,98044035,98044953,True,True,False,1,1,0,hs563,1,Hindbrain
+UCE_hg38_chr8_76778512_76779262,UCE_study2_anchor,UCE_holdout,chr8,76778512,76779262,True,True,False,1,1,0,hs774,1,Limb
+UCE_hg38_chr9_17323148_17324156,UCE_study2_anchor,UCE_holdout,chr9,17323148,17324156,True,True,False,1,1,0,hs529,1,Hindbrain
