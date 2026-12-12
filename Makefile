@@ -20,11 +20,15 @@ FIGURES := \
 	$(ASSET_DIR)/fig5_helical_phase_and_z2_symmetry.png \
 	$(ASSET_DIR)/fig6_simulations_and_mpra_library.png
 
-.PHONY: all unpack_data cohort atlas evo2 cryptanalysis gnomad clinical mpra_bench \
-        alphagenome borzoi revision_audits mpra_design figures \
+.PHONY: all offline live unpack_data cohort atlas evo2 cryptanalysis gnomad clinical mpra_bench \
+        alphagenome borzoi revision_audits sensitivity_audits mpra_design figures \
         manuscript supplementary cover_letter clean
 
-all: unpack_data figures manuscript supplementary cover_letter
+all: offline
+
+offline: unpack_data revision_audits_offline sensitivity_audits mpra_design figures manuscript supplementary cover_letter
+
+live: cohort atlas evo2 cryptanalysis gnomad clinical mpra_bench alphagenome borzoi revision_audits sensitivity_audits mpra_design figures manuscript supplementary cover_letter
 
 unpack_data:
 	@for f in $(DATA_DIR)/cohort_loci_with_flanks.json $(DATA_DIR)/mpra_validation_oligo_library.tsv $(DATA_DIR)/mpra_validation_oligo_library.fasta; do \
@@ -77,7 +81,12 @@ $(DATA_DIR)/alphagenome_expD_S1_multishuffle_summary.csv: $(SCRIPT_DIR)/10a_alph
 $(DATA_DIR)/borzoi_panelC_z2_symmetry_crossval.csv $(DATA_DIR)/borzoi_panelD_transplantation_crossval.csv: $(SCRIPT_DIR)/10b_borzoi_revision_completions.py
 	$(PYTHON) -u $<
 
+revision_audits_offline: $(DATA_DIR)/peer_review_expA_fdr_audit.csv $(DATA_DIR)/peer_review_expB_fdr_audit.csv
 $(DATA_DIR)/peer_review_expA_fdr_audit.csv $(DATA_DIR)/peer_review_expB_fdr_audit.csv: $(SCRIPT_DIR)/10c_compile_peer_review_audits.py $(DATA_DIR)/alphagenome_expD_S1_multishuffle_summary.csv
+	$(PYTHON) -u $<
+
+sensitivity_audits: $(DATA_DIR)/audit_dinucleotide_sensitivity.csv $(DATA_DIR)/audit_expA_sensitivity.csv $(DATA_DIR)/audit_6mer_full2080_fdr.csv $(DATA_DIR)/audit_lentimpra_sensitivity.csv $(DATA_DIR)/audit_expB_harmonic_specification.csv $(DATA_DIR)/audit_h3_position_clustered.csv
+$(DATA_DIR)/audit_dinucleotide_sensitivity.csv $(DATA_DIR)/audit_expA_sensitivity.csv $(DATA_DIR)/audit_6mer_full2080_fdr.csv $(DATA_DIR)/audit_lentimpra_sensitivity.csv $(DATA_DIR)/audit_expB_harmonic_specification.csv $(DATA_DIR)/audit_h3_position_clustered.csv: $(SCRIPT_DIR)/11_independent_sensitivity_audits.py $(DATA_DIR)/genomewide_grammar_words.csv
 	$(PYTHON) -u $<
 
 mpra_design: $(DATA_DIR)/mpra_library_summary.csv $(DATA_DIR)/mpra_validation_oligo_library.tsv $(DATA_DIR)/mpra_validation_oligo_library.fasta

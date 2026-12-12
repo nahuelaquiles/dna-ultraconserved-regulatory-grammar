@@ -31,8 +31,8 @@ import requests
 
 socket.setdefaulttimeout(30)
 
-OUT_DATA = Path("/home/sandbox/workspace/dna_grammar_manuscript/data")
-SCRATCH_ROOT = Path("/home/sandbox/workspace/scratch/9437526f-218b-4037-904a-85cad0e78aca")
+from _dna_utils import DATA_DIR as OUT_DATA, CACHE_DIR
+SCRATCH_ROOT = CACHE_DIR
 CACHE_P1 = SCRATCH_ROOT / "phase1_cache"
 CACHE_P1B = SCRATCH_ROOT / "phase1b_cache"
 CACHE_P1B.mkdir(parents=True, exist_ok=True)

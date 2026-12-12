@@ -39,13 +39,11 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score
 
-OUT_DATA = Path("/home/sandbox/workspace/dna_grammar_manuscript/data")
-SCRATCH_ROOT = Path("/home/sandbox/workspace/scratch/9437526f-218b-4037-904a-85cad0e78aca")
+from _dna_utils import DATA_DIR as OUT_DATA, CACHE_DIR
+SCRATCH_ROOT = CACHE_DIR
 CACHE_EVO2 = SCRATCH_ROOT / "phase2_evo2_cache"
 
-sys.path.insert(0, "/home/sandbox/workspace/dna_to_hebrew_decipherment/src")
-from dna2heb.dna_io import reverse_complement
-from dna2heb.null_models import ushuffle_k2
+from _dna_utils import reverse_complement, ushuffle_k2
 
 BASE_MAP = {"A": 0, "C": 1, "G": 2, "T": 3}
 

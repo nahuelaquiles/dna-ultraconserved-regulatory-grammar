@@ -28,8 +28,8 @@ import pandas as pd
 from scipy import stats
 import toolapi_borzoi
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 SCRATCH = WORKSPACE / "scratch/9437526f-218b-4037-904a-85cad0e78aca/borzoi_v3_cache"
 SCRATCH.mkdir(parents=True, exist_ok=True)
 

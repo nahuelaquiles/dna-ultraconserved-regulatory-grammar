@@ -34,13 +34,13 @@ from scipy import stats
 
 socket.setdefaulttimeout(30)
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 SCRATCH = WORKSPACE / "scratch/9437526f-218b-4037-904a-85cad0e78aca"
 CACHE_DIR = SCRATCH / "gnomad_v4_cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-GNOMAD_SCRIPT = "/home/sandbox/skills/gnomad-database/scripts/search_variants.py"
+GNOMAD_SCRIPT = os.environ.get("GNOMAD_SCRIPT", str(Path.home() / "skills/gnomad-database/scripts/search_variants.py"))
 FLANK_BP = 100
 
 

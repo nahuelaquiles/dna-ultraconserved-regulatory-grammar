@@ -25,9 +25,9 @@ from scipy import stats
 
 socket.setdefaulttimeout(30)
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
-SCRATCH = WORKSPACE / "scratch/9437526f-218b-4037-904a-85cad0e78aca/lentimpra"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
+SCRATCH = CACHE_DIR / "lentimpra"
 SCRATCH.mkdir(parents=True, exist_ok=True)
 
 HF_BASE = "https://huggingface.co/datasets/Taykhoom/lentimpra-enhancer-activity/resolve/main"

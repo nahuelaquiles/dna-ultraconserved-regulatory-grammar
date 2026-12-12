@@ -35,7 +35,8 @@ plt.rcParams.update({
     "svg.fonttype": "none",
 })
 
-BASE = "/home/sandbox/workspace/dna_grammar_manuscript"
+from _dna_utils import PROJECT_ROOT
+BASE = str(PROJECT_ROOT)
 DATA = os.path.join(BASE, "data")
 ASSETS = os.path.join(BASE, "assets")
 os.makedirs(ASSETS, exist_ok=True)
@@ -342,7 +343,7 @@ def make_fig2():
     axD.set_ylim(4.95, -0.55)
     axD.set_xlim(-0.23, 0.23)
     axD.set_xlabel("GC-controlled human lentiMPRA effect (\u03b2 log2 RNA/DNA \u00b1 95% CI)")
-    axD.set_title("Dark 6-mer Polarity in Human lentiMPRA", pad=8)
+    axD.set_title("Candidate Dark 6-mers in Human lentiMPRA", pad=8)
     axD.text(0.02, 0.025, "15-test BH-FDR: * q<0.05, ** q<0.01, *** q<1e-3; \u2020 nominal p<0.05",
              transform=axD.transAxes, ha="left", va="bottom", fontsize=6.6, color="#444444")
     axD.legend(loc="lower right", frameon=True, facecolor="white", fontsize=7.6)
@@ -641,7 +642,7 @@ def make_fig5():
         axA.axvline(px, color=PAL["red"], ls=":", lw=1.1, alpha=0.65)
     for px, txt, col in [(-5.25, "180°", PAL["red"]), (5.25, "180°", PAL["red"]), (-10.5, "360°", PAL["green"]), (10.5, "360°", PAL["green"])]:
         axA.text(px, 1.13, txt, ha="center", va="bottom", fontsize=7.4, color=col, fontweight="bold")
-    axA.text(0.02, 0.975, "Neutral chr2 sweep (n=9): all ns (p >= 0.061)",
+    axA.text(0.02, 0.975, "Neutral chr2 sweep (n=9): all ns (p >= 0.088)",
              transform=axA.transAxes, ha="left", va="top", fontsize=7.0, style="italic", color="#444444")
     axA.set_xlim(-12.8, 12.8)
     axA.set_ylim(0.0, 1.35)
@@ -819,11 +820,11 @@ def make_fig6():
         axB.fill_between(x_p, pos_agg["min"], pos_agg["max"], color=col, alpha=0.13)
     axB.text(0.98, 0.96,
              "Complete 30/30 SNVs each (n=90):\n"
-             "Extreme-tail (\u22650.8) PAX6 vs CRY1:\n"
-             "2/30 vs 12/30 (Fisher p = 0.0048)\n"
+             "Allele tail (\u22650.8): 2/30 vs 12/30 (p=0.0048)\n"
+             "Position-clustered: 2/10 vs 5/10 (p=0.35, ns)\n"
              "Full-word median MWU: p = 0.46 (ns)",
-             transform=axB.transAxes, ha="right", va="top", fontsize=6.7,
-             bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#CCCCCC", alpha=0.92))
+             transform=axB.transAxes, ha="right", va="top", fontsize=6.4,
+             bbox=dict(boxstyle="round,pad=0.26", facecolor="white", edgecolor="#CCCCCC", alpha=0.92))
     axB.set_xticks(np.arange(1, 11))
     axB.set_xlim(0.5, 10.5)
     axB.set_ylim(0.0, 1.95)
@@ -833,14 +834,14 @@ def make_fig6():
     axB.legend(loc="lower left", frameon=True, facecolor="white", fontsize=6.7)
     add_panel_label(axB, "B", x=-0.16)
 
-    # Panel C: Synthesis-Ready 230 nt lentiMPRA Library (424 constructs x 15 BCs = 6,360 oligos)
+    # Panel C: Synthesis-Ready 230 nt lentiMPRA Library (427 constructs x 15 BCs = 6,405 oligos)
     axC = fig.add_subplot(gs[2])
     mod_names = {
         "Mod1_DarkSyntax_Catalog": "Mod 1: Dark Catalog",
         "Mod2_Helical_Phase_1bp": "Mod 2: 1 bp Helical",
         "Mod3_Z2_Syntax_Logic": "Mod 3: Z₂ & Logic",
         "Mod4_NeutralDesert_Transplant": "Mod 4: Desert S1",
-        "Mod5_ECC_SNV_Saturation": "Mod 5: 90-SNV S2",
+        "Mod5_ECC_SNV_Saturation": "Mod 5: 90-SNV + 3 WT",
     }
     mod_cols = [PAL["teal"], PAL["navy"], PAL["purple"], PAL["blue"], PAL["amber"]]
     y_m = np.arange(len(mpra_lib))
@@ -856,12 +857,12 @@ def make_fig6():
     axC.set_yticks(y_m)
     axC.set_yticklabels([mod_names[m] for m in mpra_lib["module"]], fontsize=7.7)
     axC.invert_yaxis()
-    axC.set_xlim(0, max_o * 1.56)
+    axC.set_xlim(0, max_o * 1.58)
     axC.set_xlabel(f"Barcoded 230 nt oligos ({n_bc} BCs/construct)")
     axC.set_title("Prospective lentiMPRA Design", pad=10)
     axC.text(0.98, 0.36,
-             f"Total: {tot_c} constructs\n{tot_o:,} synthesis oligos\n100% Gibson & SbfI free\nHamming \u2265 3 BCs",
-             transform=axC.transAxes, ha="right", va="center", fontsize=7.0,
+             f"Total: {tot_c} constructs\n{tot_o:,} synthesis oligos\n(422 unique 170 bp inserts)\n100% Gibson & SbfI free",
+             transform=axC.transAxes, ha="right", va="center", fontsize=6.8,
              bbox=dict(boxstyle="round,pad=0.3", facecolor="#F4F6F6", edgecolor="#555555"))
     add_panel_label(axC, "C", x=-0.26)
 

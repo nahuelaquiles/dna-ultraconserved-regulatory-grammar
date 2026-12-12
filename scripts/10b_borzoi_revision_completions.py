@@ -23,8 +23,8 @@ from pathlib import Path
 import pandas as pd
 import toolapi_borzoi
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 sys.path.insert(0, str(WORKSPACE / "dna_grammar_manuscript/scripts"))
 
 import importlib.util

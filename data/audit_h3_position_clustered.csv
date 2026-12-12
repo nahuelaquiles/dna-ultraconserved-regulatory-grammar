@@ -1,0 +1,4 @@
+target_word,n_alleles,n_positions,alleles_ge_0.80,positions_max_ge_0.80,positions_med_ge_0.80,alleles_lt_0.50,positions_med_lt_0.50,allele_median_ratio,pos_max_median_ratio,pos_med_median_ratio
+PAX6_w350,30,10,2,2,0,20,7,0.3821,0.5364,0.3629
+uc108_w290,30,10,8,5,3,10,3,0.5933,0.7815,0.6237
+CRY1_top_repeat,30,10,12,5,4,15,5,0.4695,0.7862,0.5713

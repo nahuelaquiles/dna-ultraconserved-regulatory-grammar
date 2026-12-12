@@ -12,7 +12,7 @@ from statsmodels.stats.multitest import multipletests
 import statsmodels.api as sm
 
 np.random.seed(42)
-OUT_DATA = Path("/home/sandbox/workspace/dna_grammar_manuscript/data")
+from _dna_utils import DATA_DIR as OUT_DATA, CACHE_DIR
 
 # 1. Neutral chr2 sweep harmonic F-test in Experiment B + full 50+10 BH-FDR
 eb = pd.read_csv(OUT_DATA / "alphagenome_expB_helical_sweeps.csv")
@@ -26,8 +26,8 @@ metrics_b = [
     "ATAC_matched_abs", "DNASE_matched_abs", "CHIP_TF_matched_abs"
 ]
 d = neut["shift_bp"].to_numpy(dtype=float)
-# Match nested H0 (1 + |d| + d) vs H1 (+ cos(2pi*d/10.5) + sin(2pi*d/10.5)) used in script 07
-X0 = np.column_stack([np.ones_like(d), np.abs(d), d])
+# Match exact 4-term nested H0 (1 + d + |d| + d^2) vs H1 (+ cos(2pi*d/10.5) + sin(2pi*d/10.5)) used in script 07
+X0 = np.column_stack([np.ones_like(d), d, np.abs(d), d**2])
 X1 = np.column_stack([X0, np.cos(2*np.pi*d/10.5), np.sin(2*np.pi*d/10.5)])
 for mc in metrics_b:
     if mc not in neut.columns: continue

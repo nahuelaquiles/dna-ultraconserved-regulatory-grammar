@@ -19,6 +19,7 @@ import json
 import socket
 import subprocess
 import time
+import os
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -27,13 +28,13 @@ import pandas as pd
 
 socket.setdefaulttimeout(30)
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 SCRATCH = WORKSPACE / "scratch/9437526f-218b-4037-904a-85cad0e78aca/clinvar_gwas"
 SCRATCH.mkdir(parents=True, exist_ok=True)
 
-CLINVAR_SCRIPT = "/home/sandbox/skills/clinvar-database/scripts/clinvar_api.py"
-GWAS_SCRIPT = "/home/sandbox/skills/gwas-database/scripts/gwas_cli.py"
+CLINVAR_SCRIPT = os.environ.get("CLINVAR_SCRIPT", str(Path.home() / "skills/clinvar-database/scripts/clinvar_api.py"))
+GWAS_SCRIPT = os.environ.get("GWAS_SCRIPT", str(Path.home() / "skills/gwas-database/scripts/gwas_cli.py"))
 
 FLANK_CLINVAR = 250
 

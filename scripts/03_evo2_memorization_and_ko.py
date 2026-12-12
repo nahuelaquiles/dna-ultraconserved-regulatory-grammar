@@ -41,14 +41,12 @@ from scipy import stats
 
 socket.setdefaulttimeout(120)
 
-OUT_DATA = Path("/home/sandbox/workspace/dna_grammar_manuscript/data")
-SCRATCH_ROOT = Path("/home/sandbox/workspace/scratch/9437526f-218b-4037-904a-85cad0e78aca")
+from _dna_utils import DATA_DIR as OUT_DATA, CACHE_DIR
+SCRATCH_ROOT = CACHE_DIR
 CACHE_EVO2 = SCRATCH_ROOT / "phase2_evo2_cache"
 CACHE_EVO2.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, "/home/sandbox/workspace/dna_to_hebrew_decipherment/src")
-from dna2heb.dna_io import reverse_complement
-from dna2heb.null_models import ushuffle_k2
+from _dna_utils import reverse_complement, ushuffle_k2
 
 EVO2_BASE = "http://evo2.tools.internal/biology/arc/evo2"
 DNA_ASCII = np.array([65, 67, 71, 84], dtype=np.int64)

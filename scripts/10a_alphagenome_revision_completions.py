@@ -14,8 +14,7 @@ Closes three specific experimental/statistical gaps identified during peer revie
      alongside full BH-FDR adjustment across all locus x modality tests.
 
 Run via:
-  SKILL_DIR=/home/sandbox/skills/alphagenome-single-variant-analysis
-  uv run --project $SKILL_DIR /home/sandbox/workspace/dna_grammar_manuscript/scripts/10a_alphagenome_revision_completions.py
+  python3 -u scripts/10a_alphagenome_revision_completions.py
 """
 
 from __future__ import annotations
@@ -29,8 +28,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 sys.path.insert(0, str(WORKSPACE / "dna_grammar_manuscript/scripts"))
 
 import importlib.util

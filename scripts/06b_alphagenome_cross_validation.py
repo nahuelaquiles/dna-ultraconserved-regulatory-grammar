@@ -4,8 +4,7 @@ Phase 4-AG: Google DeepMind AlphaGenome 1 Mb Single-Base-Pair Multimodal Cross-V
 Scores our key regulatory grammar perturbations across ATAC, DNASE, CHIP_TF, CHIP_HISTONE,
 RNA_SEQ, and 3D CONTACT_MAPS at 1 Mb context using the AlphaGenome API.
 Run via:
-  SKILL_DIR=/home/sandbox/skills/alphagenome-single-variant-analysis
-  uv run --project $SKILL_DIR /home/sandbox/workspace/dna_grammar_manuscript/scripts/06b_alphagenome_cross_validation.py --mode probe
+  python3 -u scripts/06b_alphagenome_cross_validation.py --mode probe
 """
 
 from __future__ import annotations
@@ -22,8 +21,8 @@ import pandas as pd
 from alphagenome.data import genome
 from alphagenome.models.v1 import dna_client, variant_scorers
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 SCRATCH = WORKSPACE / "scratch/9437526f-218b-4037-904a-85cad0e78aca/alphagenome_cache"
 SCRATCH.mkdir(parents=True, exist_ok=True)
 

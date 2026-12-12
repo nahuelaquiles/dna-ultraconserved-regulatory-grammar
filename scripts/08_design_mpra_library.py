@@ -34,8 +34,8 @@ from typing import Dict, List, Set
 
 import pandas as pd
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 
 # lentiMPRA-compatible 15 nt 5' and 3' amplification adapters (free of BsmBI/BsaI/SfiI/EcoRI/XbaI/AgeI/SbfI)
 ADAPTER_5P = "AGGACCGGATCAACT"  # 15 nt
@@ -226,11 +226,57 @@ def main() -> None:
             add_construct("M4_Neutral_chr2_Host_WT", "Mod4_NeutralDesert_Transplant", "Host_Control", r.host_locus, r.chrom, r.pos_1based, "WT", wt, 0.0, 0.0, "empty_chr2_desert")
         add_construct(f"M4_{r.variant_id}", "Mod4_NeutralDesert_Transplant", r.donor_enhancer, r.host_locus, r.chrom, r.pos_1based, r.construct, mut, r.chromatin_max_abs, r.RNA_SEQ_max_abs, f"donor={r.donor_enhancer}")
 
-    # Module 5: All 60 PAX6_w350 & uc108_w290 + 15 CRY1 Exhaustive SNV Saturation Mutagenesis Tiles
-    for r in df_ag_s2.itertuples(index=False):
-        lrec = locus_map[r.locus_id]
-        wt, mut = extract_170bp_centered_perturbation(lrec, int(r.pos_1based), str(r.ref), str(r.alt))
-        add_construct(f"M5_{r.variant_id}", "Mod5_ECC_SNV_Saturation", r.target_word, r.locus_id, r.chrom, r.pos_1based, f"SNV_pos{int(r.word_pos_0based)}", mut, r.chromatin_max_abs, r.RNA_SEQ_max_abs, f"ratio={r.snv_to_ko10_ratio}")
+    # Module 5: Fixed-backbone 170 bp SNV saturation mutagenesis (30 SNVs + 1 matched WT per target word)
+    # Every SNV within a 10 bp target word shares the EXACT same 170 bp flanking backbone centered on the
+    # 10 bp word midpoint, eliminating 1 bp edge-shift confounding across positions 0-9.
+    added_m5_wt: Set[str] = set()
+    for target_word, grp in df_ag_s2.groupby("target_word", sort=False):
+        first = grp.iloc[0]
+        lrec = locus_map[first["locus_id"]]
+        fstart = int(lrec["flank_start"])
+        fseq = lrec["flanked_seq"].upper()
+        word_start_1based = int(grp["pos_1based"].min())
+        word_idx = word_start_1based - fstart
+        # Center fixed 170 bp tile on the 10 bp word midpoint (word_idx + 5)
+        tile_start = (word_idx + 5) - ELEMENT_LEN // 2
+        wt_tile = fseq[tile_start : tile_start + ELEMENT_LEN]
+        assert len(wt_tile) == ELEMENT_LEN
+        if target_word not in added_m5_wt:
+            added_m5_wt.add(target_word)
+            add_construct(
+                f"M5_{target_word}_WT",
+                "Mod5_ECC_SNV_Saturation",
+                str(target_word),
+                str(first["locus_id"]),
+                str(first["chrom"]),
+                word_start_1based,
+                "WT_FixedBackbone",
+                wt_tile,
+                0.0,
+                0.0,
+                f"fixed_word_backbone_start={word_start_1based}",
+            )
+        for r in grp.itertuples(index=False):
+            rel_pos = int(r.pos_1based) - fstart - tile_start
+            assert 0 <= rel_pos < ELEMENT_LEN
+            assert wt_tile[rel_pos] == str(r.ref).upper(), (
+                f"Module 5 ref mismatch on {r.variant_id}: {wt_tile[rel_pos]} != {r.ref}"
+            )
+            mut_tile = wt_tile[:rel_pos] + str(r.alt).upper() + wt_tile[rel_pos + 1 :]
+            assert len(mut_tile) == ELEMENT_LEN
+            add_construct(
+                f"M5_{r.variant_id}",
+                "Mod5_ECC_SNV_Saturation",
+                str(r.target_word),
+                str(r.locus_id),
+                str(r.chrom),
+                int(r.pos_1based),
+                f"SNV_pos{int(r.word_pos_0based)}",
+                mut_tile,
+                float(r.chromatin_max_abs),
+                float(r.RNA_SEQ_max_abs),
+                f"ratio={r.snv_to_ko10_ratio};fixed_backbone_offset={rel_pos}",
+            )
 
     df_c = pd.DataFrame(constructs)
     n_constructs = len(df_c)

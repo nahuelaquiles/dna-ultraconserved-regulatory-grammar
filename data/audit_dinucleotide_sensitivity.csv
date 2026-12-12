@@ -1,0 +1,13 @@
+dataset,stratum,n_total,n_dinuc_preserved,n_complement_fallback,pct_complement_fallback
+genomewide_all_windows,UCE_bejerano_nonexonic,8447,7078,1369,16.21
+genomewide_all_windows,UCE_study2_anchor,2044,1731,313,15.31
+genomewide_all_windows,neutral_clean_control,1536,1272,264,17.19
+genomewide_all_windows,repeat_control,1427,1183,244,17.1
+genomewide_all_windows,study2_benchmark_control,600,477,123,20.5
+genomewide_grammar_words,UCE_bejerano_nonexonic_nonrepeat,1065,880,185,17.37
+alphagenome_expA,Class_III_Evo2_Blind,8,7,1,12.5
+alphagenome_expA,Class_I_Known_Motif,12,7,5,41.67
+alphagenome_expA,Dark_Syntax_SubJ500,16,14,2,12.5
+alphagenome_expA,Dark_Syntax_ZeroJ400,18,11,7,38.89
+alphagenome_expA,Neutral_Clean_Control,9,9,0,0.0
+alphagenome_expA,Repeat_Control,9,0,9,100.0

@@ -25,6 +25,7 @@ import json
 import socket
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -34,12 +35,12 @@ import requests
 
 socket.setdefaulttimeout(30)
 
-OUT_DATA = Path("/home/sandbox/workspace/dna_grammar_manuscript/data")
-SCRATCH = Path("/home/sandbox/workspace/scratch/9437526f-218b-4037-904a-85cad0e78aca/phase1_cache")
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+SCRATCH = CACHE_DIR / "phase1_cache"
 OUT_DATA.mkdir(parents=True, exist_ok=True)
 SCRATCH.mkdir(parents=True, exist_ok=True)
 
-STUDY2_FLANKS = Path("/home/sandbox/workspace/dna_native_grammar_logic/data/loci_with_flanks.json")
+STUDY2_FLANKS = Path(os.environ.get("STUDY2_FLANKS", str(PROJECT_ROOT.parent / "dna_native_grammar_logic/data/loci_with_flanks.json")))
 UCSC_API = "https://api.genome.ucsc.edu"
 
 

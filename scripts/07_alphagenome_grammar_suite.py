@@ -22,8 +22,7 @@ Runs four publication-grade experimental modules using AlphaGenome 1 Mb context
       S3: Multi-turn phase-rescue epistasis (+5/+15 half-turns vs +10/+20 full-turns) from Exp B.
 
 Run via:
-  SKILL_DIR=/home/sandbox/skills/alphagenome-single-variant-analysis
-  uv run --project $SKILL_DIR /home/sandbox/workspace/dna_grammar_manuscript/scripts/07_alphagenome_grammar_suite.py
+  python3 -u scripts/07_alphagenome_grammar_suite.py
 """
 
 from __future__ import annotations
@@ -44,8 +43,8 @@ from scipy import stats
 from alphagenome.data import genome
 from alphagenome.models.v1 import dna_client, variant_scorers
 
-WORKSPACE = Path("/home/sandbox/workspace")
-OUT_DATA = WORKSPACE / "dna_grammar_manuscript/data"
+from _dna_utils import PROJECT_ROOT, DATA_DIR as OUT_DATA, CACHE_DIR
+WORKSPACE = PROJECT_ROOT.parent
 SCRATCH = WORKSPACE / "scratch/9437526f-218b-4037-904a-85cad0e78aca/alphagenome_cache_v2"
 SCRATCH.mkdir(parents=True, exist_ok=True)
 
