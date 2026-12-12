@@ -1,8 +1,11 @@
 # Cover Letter — *Genome Biology* Submission
 
-**Date:** December 10, 2026  
+**Date:** December 12, 2026  
 **To:** The Editors, *Genome Biology*  
-**From:** Nahuel Aquiles Garcia, Independent Researcher  
+**From:** **Nahuel Aquiles Garcia**$^{1,2,*}$  
+$^{1}$ Independent Researcher, GECORP, Av. Juan Manuel de Rosas 899, San Miguel del Monte, Buenos Aires, Argentina  
+$^{2}$ Department of Clinical Biochemistry, Aalborg University Hospital, Aalborg, Denmark  
+$^{*}$ For correspondence: `gecorpinfo@gmail.com` | Corresponding author: Nahuel Aquiles Garcia  
 **Article Type:** Research Article (with Community Experimental Design Resource)  
 **Title:** *Quantitative Principles, Cryptanalytic Structure, and Multimodal Architecture of Human Ultraconserved Regulatory Grammar Across DNA Foundation Models*
 
@@ -30,9 +33,15 @@ This study aligns directly with *Genome Biology*'s mission at the intersection o
 This manuscript has not been published elsewhere and is not under consideration by any other journal. Prior to submission, I subjected the complete manuscript, mathematical framework, statistical tests, and *in silico* perturbation panels to an intensive automated multi-agent peer review and executed every recommended statistical audit and *in silico* completion (detailed in the accompanying point-by-point revision record). All code, curated data tables, vector/raster figures, and synthesis-ready oligo files are openly archived at:  
 `https://github.com/nahuelaquiles/dna-ultraconserved-regulatory-grammar`
 
-Thank you for your time and consideration of this manuscript for publication in *Genome Biology*.
+### Article Processing Charge (APC) Waiver Request
+
+I am an independent researcher based in Argentina. I have no research budget for this work and do not have the means to cover the article processing charge (APC). If the manuscript is accepted, I respectfully ask the journal’s business office to consider a full waiver so that the article can be published without an APC. I would be grateful for your consideration.
+
+Thank you very much for your time and consideration of this manuscript.
 
 Sincerely,
 
-**Nahuel Aquiles Garcia**  
-Independent Researcher
+**Nahuel Aquiles Garcia**$^{1,2,*}$  
+$^{1}$ Independent Researcher, GECORP, Av. Juan Manuel de Rosas 899, San Miguel del Monte, Buenos Aires, Argentina  
+$^{2}$ Department of Clinical Biochemistry, Aalborg University Hospital, Aalborg, Denmark  
+$^{*}$ For correspondence: `gecorpinfo@gmail.com` | Corresponding author: Nahuel Aquiles Garcia

@@ -22,9 +22,9 @@ FIGURES := \
 
 .PHONY: all unpack_data cohort atlas evo2 cryptanalysis gnomad clinical mpra_bench \
         alphagenome borzoi revision_audits mpra_design figures \
-        manuscript supplementary clean
+        manuscript supplementary cover_letter clean
 
-all: unpack_data figures manuscript supplementary
+all: unpack_data figures manuscript supplementary cover_letter
 
 unpack_data:
 	@for f in $(DATA_DIR)/cohort_loci_with_flanks.json $(DATA_DIR)/mpra_validation_oligo_library.tsv $(DATA_DIR)/mpra_validation_oligo_library.fasta; do \
@@ -100,6 +100,12 @@ supplementary_information.pdf: supplementary_information.tex
 	$(LATEX) -interaction=nonstopmode supplementary_information.tex
 	$(LATEX) -interaction=nonstopmode supplementary_information.tex
 
+cover_letter: cover_letter.pdf
+cover_letter.pdf: cover_letter.tex
+	$(LATEX) -interaction=nonstopmode cover_letter.tex
+	$(LATEX) -interaction=nonstopmode cover_letter.tex
+
 clean:
 	rm -f manuscript.aux manuscript.bbl manuscript.blg manuscript.log manuscript.out manuscript.toc manuscript.fls manuscript.fdb_latexmk \
-	      supplementary_information.aux supplementary_information.log supplementary_information.out supplementary_information.toc supplementary_information.fls supplementary_information.fdb_latexmk
+	      supplementary_information.aux supplementary_information.log supplementary_information.out supplementary_information.toc supplementary_information.fls supplementary_information.fdb_latexmk \
+	      cover_letter.aux cover_letter.log cover_letter.out cover_letter.fls cover_letter.fdb_latexmk

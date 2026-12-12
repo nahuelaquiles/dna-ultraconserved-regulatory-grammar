@@ -1,6 +1,9 @@
 # Quantitative Principles, Cryptanalytic Structure, and Multimodal Architecture of Human Ultraconserved Regulatory Grammar Across DNA Foundation Models
 
-**Author:** Nahuel Aquiles Garcia (Independent Researcher)  
+**Author:** Nahuel Aquiles Garcia$^{1,2,*}$  
+$^{1}$ Independent Researcher, GECORP, Av. Juan Manuel de Rosas 899, San Miguel del Monte, Buenos Aires, Argentina  
+$^{2}$ Department of Clinical Biochemistry, Aalborg University Hospital, Aalborg, Denmark  
+$^{*}$ For correspondence: `gecorpinfo@gmail.com` | Corresponding author: Nahuel Aquiles Garcia  
 **Target Journal:** *Genome Biology* (Research Article & Community lentiMPRA Design Resource)  
 **License:** MIT
 
